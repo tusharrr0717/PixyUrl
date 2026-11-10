@@ -33,6 +33,7 @@ public class Url {
         this.longUrl = longUrl;
         this.urlIco = urlIco;
         this.urlTitle = urlTitle;
+
     }
 
 }

@@ -2,6 +2,7 @@ package dev.domix.pixyurl_backend.controller;
 
 import dev.domix.pixyurl_backend.dto.UrlRequestDto;
 import dev.domix.pixyurl_backend.dto.UrlResponseDto;
+import dev.domix.pixyurl_backend.entity.ClickCounter;
 import dev.domix.pixyurl_backend.entity.Url;
 import dev.domix.pixyurl_backend.entity.UrlView;
 import dev.domix.pixyurl_backend.service.UrlService;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.ResourceUrlProvider;
 
 import java.util.List;
 
@@ -16,9 +18,11 @@ import java.util.List;
 @RequestMapping("/api/url")
 public class UrlController {
 
+    private final ResourceUrlProvider resourceUrlProvider;
     private UrlService urlService;
-    public UrlController(UrlService urlService){
+    public UrlController(UrlService urlService, ResourceUrlProvider resourceUrlProvider){
         this.urlService = urlService;
+        this.resourceUrlProvider = resourceUrlProvider;
     }
 
     @PostMapping("/shorten")
@@ -29,8 +33,14 @@ public class UrlController {
     @GetMapping("/getAll")
     public ResponseEntity<List<UrlResponseDto>> getAllUrl(@AuthenticationPrincipal OidcUser principal){
         List <UrlResponseDto> listOfUrls = urlService.fetchAllUrls(principal.getSubject());
-
+        System.out.println(listOfUrls);
         return ResponseEntity.ok().body(listOfUrls);
+    }
+
+    @GetMapping("/getClicks/{shortUrl}")
+    public ResponseEntity<ClickCounter> fetchClick(@PathVariable String shortUrl){
+           ClickCounter clickCounter = urlService.getClicks(shortUrl);
+           return  ResponseEntity.ok().body(clickCounter);
     }
 
 

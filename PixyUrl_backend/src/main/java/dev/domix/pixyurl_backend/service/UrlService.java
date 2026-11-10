@@ -1,12 +1,10 @@
 package dev.domix.pixyurl_backend.service;
 
 import dev.domix.pixyurl_backend.dto.UrlResponseDto;
-import dev.domix.pixyurl_backend.entity.AppUser;
-import dev.domix.pixyurl_backend.entity.ClickCounter;
-import dev.domix.pixyurl_backend.entity.Url;
-import dev.domix.pixyurl_backend.entity.UrlView;
+import dev.domix.pixyurl_backend.entity.*;
 import dev.domix.pixyurl_backend.repository.AppUserRepository;
 import dev.domix.pixyurl_backend.repository.ClickCounterRepository;
+import dev.domix.pixyurl_backend.repository.DeviceUserRepository;
 import dev.domix.pixyurl_backend.repository.UrlRepo;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -16,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,14 +22,17 @@ import java.util.Optional;
 public class UrlService {
 
     private final ClickCounterRepository clickCounterRepository;
+    private final DeviceUserRepository deviceUserRepository;
     private UrlRepo urlRepo;
     private AppUserRepository appUserRepository;
 
-    public UrlService(UrlRepo urlRepo, AppUserRepository appUserRepository, ClickCounterRepository clickCounterRepository){
+    public UrlService(UrlRepo urlRepo, AppUserRepository appUserRepository, ClickCounterRepository clickCounterRepository, DeviceUserRepository deviceUserRepository){
         this.urlRepo = urlRepo;
         this.appUserRepository = appUserRepository;
         this.appUserRepository = appUserRepository;
         this.clickCounterRepository = clickCounterRepository;
+        this.deviceUserRepository = deviceUserRepository;
+
 
     }
     @Transactional
@@ -45,13 +47,18 @@ public class UrlService {
                 .orElseThrow(()-> new RuntimeException("Errorrrr!!!"));
         Url url = new Url();
         ClickCounter clickCounter = new ClickCounter();
+        clickCounter.setUniqueClick(0L);
+        clickCounter.setTotalClick(0L);
+
         url.setLongUrl(longUrl);
         url.setUrlIco(urlInfo[1]);
         url.setUrlTitle(urlInfo[0]);
         url.setClickCounter(clickCounter);
         clickCounterRepository.save(clickCounter);
+
         urlRepo.save(url);
         url.setShortUrl(urlEncoder(url.getId()));
+        clickCounter.setUrl(url);
         user.getUrlSet().add(url);
         url.setAppUser(user);
         return url.getShortUrl();
@@ -61,30 +68,41 @@ public class UrlService {
     public List<UrlResponseDto> fetchAllUrls(String sub){
         AppUser user =  appUserRepository.findByProviderSubject(sub)
                 .orElseThrow(()-> new RuntimeException("Errorrrr!!!"));
-        List<UrlResponseDto> urlList= new ArrayList<>();
-        for(Url url: user.getUrlSet()){
-            UrlResponseDto urlResponseDto=
-                    new UrlResponseDto(
-                            url.getShortUrl(),
-                            url.getLongUrl(),
-                            url.getUrlIco(),
-                            url.getUrlTitle()
-                    );
-            urlList.add(urlResponseDto);
+        System.out.println(user);
+        List<Url> urlList = urlRepo.findAllByAppUser(user);
+
+        List<UrlResponseDto> urlResponseDto = new LinkedList<>();
+
+        for(Url urls: urlList){
+            UrlResponseDto urlResponseDto1 = new UrlResponseDto(
+                    urls.getShortUrl(),
+                    urls.getLongUrl(),
+                    urls.getUrlIco(),
+                    urls.getUrlTitle());
+            urlResponseDto.add(urlResponseDto1);
         }
 
-        return urlList;
+        return urlResponseDto;
     }
-
-    public String visitUrl(String shortUrl,Boolean isNew){
-
+    @Transactional
+    public String visitUrl(String shortUrl,String urlCode,String deviceId){
        Url url = urlRepo.findByShortUrl(shortUrl)
                .orElseThrow(()->  new RuntimeException("URL NOT FOUND"));
+       ClickCounter clickCounter = url.getClickCounter();
+       clickCounterRepository.updateTotalClick(clickCounter);
+       Optional<DeviceUser>existingDeviceUser = deviceUserRepository.findByDeviceIdAndUrlCode(deviceId,urlCode);
+       if(existingDeviceUser.isEmpty()){
+           DeviceUser deviceUser1 = new DeviceUser(deviceId,urlCode);
+           deviceUserRepository.save(deviceUser1);
+           clickCounterRepository.updateUniqueClick(clickCounter);
 
-
+       }
        String res =url.getLongUrl();
-
        return res;
+    }
+    public ClickCounter getClicks(String shortUrl){
+       Url url = urlRepo.findByShortUrl(shortUrl).orElseThrow(()-> new RuntimeException("Url not found sorry"));
+       return url.getClickCounter();
     }
     public String urlEncoder(Long id){
         Long code =123456789L;
