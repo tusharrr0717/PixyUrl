@@ -149,7 +149,7 @@ useEffect(() => {
 
 
   return (
-    <div ref={main} className='grid grid-rows-[auto_1fr_auto] min-h-dvh bg-[#191919] justify-items-center overflow-x-hidden'>
+    <div ref={main} className='grid grid-rows-[auto_1fr_auto] min-h-[75vh] bg-[#191919] justify-items-center overflow-x-hidden'>
 
       
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
@@ -162,9 +162,6 @@ useEffect(() => {
           <div className='hidden md:flex space-x-10 text-xl text-gray-300 navHeadFont'>
             <div className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1'>HOME</div>
             {isLoggedIn && <div onClick={navigateToShort} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white p-1'>SHORTNER</div>}
-            <div className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1'>ABOUT US</div>
-            
-            <div className='cursor-pointer hover:text-white  duration-300 hover:duration-75 ease-in-out border-0 hover:border-b-3 border-white  p-1'>CONTACT US</div>
           </div>
 
           
@@ -191,15 +188,13 @@ useEffect(() => {
           <div className='md:hidden flex flex-col gap-4 pb-4 pt-2 text-gray-300 text-lg navHeadFont fixed bg-[#191919]'>
             <div >HOME</div>
             {isLoggedIn && <div onClick={navigateToShort} >SHORTNER</div>}
-            <div >ABOUT US</div>
-            <div >CONTACT US</div>
           </div>
         )}
       </div>
 
-      {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-xl overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
-      <div className='text-black px-4 mainHeadFont text-xl overflow-y-hidden absolute top-20 bg-white'>Hello {username}! welcome to the site :) </div>}
-      <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-50 lg:mt-10 '>
+      {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
+      <div className='text-black px-4 mainHeadFont text-xl lg:mt-10 mt-32 overflow-y-hidden absolute top-20 bg-white'>Hello {username}! welcome to the site :) </div>}
+      <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-68 lg:mt-10 '>
         <div className='@container w-full  '>
         
           <div className='relative aspect-[947/455] scale-105 md:scale-100 overflow-y-hidden'>
@@ -234,14 +229,10 @@ useEffect(() => {
 
      
       <div className='flex flex-col md:flex-row items-center justify-between gap-3 text-white text-base md:text-3xl w-full p-3 md:px-5'>
-        <p className='z-10 navHeadFont text-center md:text-left overflow-y-hidden'>
+        <p className='z-10 navHeadFont text-center md:text-left mb-2 overflow-y-hidden'>
           {"{ PixyUrl -- A url shortner website for your long urls }"}
         </p>
-        <div  className='flex items-center justify-center  h-10 w-24  text-lg'>
-          
-          <p className=' z-10'>START</p>
-          <img src={arrow} alt='' className='h-[90%]' />
-        </div>
+       
       </div>
 
     </div>
