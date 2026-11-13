@@ -19,7 +19,7 @@ public class AppUserController {
 
     @GetMapping("/home")
     public String home(){
-        return "login using: http://localhost:8080/oauth2/authorization/google";
+        return "login using: http://pixyurl.onrender.com/oauth2/authorization/google";
     }
 
     @GetMapping("/profile")
