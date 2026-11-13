@@ -3,6 +3,7 @@ package dev.domix.pixyurl_backend.controller;
 import dev.domix.pixyurl_backend.service.AppUserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -40,6 +41,10 @@ public class AppUserController {
     @GetMapping("/getuser")
     public String getUserName(@AuthenticationPrincipal OidcUser principal){
         return principal.getClaimAsString("name");
+    }
+    @GetMapping("/api/csrf")
+    public CsrfToken csrf(CsrfToken token) {
+        return token;
     }
 
 }

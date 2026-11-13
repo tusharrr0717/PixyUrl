@@ -37,10 +37,15 @@ public class SecurityConfig {
         CsrfTokenRequestAttributeHandler handler = new CsrfTokenRequestAttributeHandler();
         handler.setCsrfRequestAttributeName(null);
 
+        CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrfRepo.setCookieCustomizer(c -> c.sameSite("None").secure(true));
+
+
+
         httpSecurity.cors(Customizer.withDefaults())
 
                 .csrf(csrf -> csrf
-                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRepository(csrfRepo)
                         .csrfTokenRequestHandler(handler)
                 )
                     .authorizeHttpRequests(auth-> auth.requestMatchers("/api/appuser/oauth2/**","/api/appuser/home","/s/**","/api/appuser/me")
