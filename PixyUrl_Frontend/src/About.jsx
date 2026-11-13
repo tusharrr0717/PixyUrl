@@ -97,7 +97,7 @@ function About() {
         </div>
      </div>
      <div className=' h-38 w-screen  mt-20 bg-linear-to-r from-70% flex-col gap-3  from-lime-500 via-35%  to-yellow-400 flex justify-center navHeadFont text-white items-center'>
-       <h1 className='text-2xl lg:text-4xl'>Connect with Us</h1>
+       <h1 className='text-2xl lg:text-4xl'>Connect with Me </h1>
        <div className='flex text-sm lg:text-xl items-center '>
         <img src="https://img.icons8.com/?size=100&id=ZOFC5nSr215Y&format=png&color=FFFFFF" alt="" className='h-8 mr-1' />
         <a href="https://instagram.com/domixstudios" target='_blank'><p><b> @domixstudios</b></p></a>
