@@ -1,0 +1,15 @@
+/* Rectangle */
+.rectangle-big {
+  
+  width: 420px;
+  height: 600px;
+  background: linear-gradient(to bottom, rgba(183, 228, 12, 1) 0%,rgba(98, 224, 0, 1) 100%);
+}
+
+/* Rectangle */
+.rectangle-small {
+  
+  width: 180px;
+  height: 200px;
+  background: linear-gradient(to bottom, rgba(216, 81, 240, 1) 28.000000000000004%,rgba(197, 139, 18, 1) 100%);
+}
