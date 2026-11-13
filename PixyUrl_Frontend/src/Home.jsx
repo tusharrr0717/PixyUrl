@@ -197,7 +197,7 @@ useEffect(() => {
         )}
       </div>
 
-      {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-xl overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
+      {!isLoggedIn? <div className='text-black px-4 mainHeadFont md:text-xl overflow-y-hidden absolute top-20 bg-white text-md'>Please login to perform shortening ;(</div>:
       <div className='text-black px-4 mainHeadFont text-xl overflow-y-hidden absolute top-20 bg-white'>Hello {username}! welcome to the site :) </div>}
       <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-50 lg:mt-10 '>
         <div className='@container w-full  '>
