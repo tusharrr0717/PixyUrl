@@ -43,8 +43,8 @@ function Cards(props) {
   
   async function handleRefresh(){
            setIsLoading(true)
-           console.log(shortUrl.slice(31))
-          let res = await fetch(`https://pixyurl.onrender.com/api/url/getClicks/${shortUrl.slice(24)}`,{
+         
+          let res = await fetch(`https://pixyurl.onrender.com/api/url/getClicks/${shortUrl.slice(31)}`,{
             method:"GET",
             credentials:"include"
           })
