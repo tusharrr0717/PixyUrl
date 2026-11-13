@@ -1,6 +1,9 @@
 package dev.domix.pixyurl_backend.controller;
 
 import dev.domix.pixyurl_backend.service.AppUserService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,6 +27,19 @@ public class AppUserController {
                 short url using http://localhost:8080/api/url/shorten\n   
                 get all url using http://localhost:8080/api/url/getAll
                 """;
+    }
+
+    @GetMapping("/me")
+    public Boolean me(@AuthenticationPrincipal OidcUser principal){
+        if(principal==null){
+            return false;
+        }
+        return true;
+    }
+
+    @GetMapping("/getuser")
+    public String getUserName(@AuthenticationPrincipal OidcUser principal){
+        return principal.getClaimAsString("name");
     }
 
 }

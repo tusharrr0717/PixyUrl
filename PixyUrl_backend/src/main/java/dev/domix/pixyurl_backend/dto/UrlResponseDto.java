@@ -17,5 +17,8 @@ public class UrlResponseDto {
     private String urlIco;
     private String urlTitle;
 
+    private Long totalClicks;
+    private Long uniqueClicks;
+
 
 }

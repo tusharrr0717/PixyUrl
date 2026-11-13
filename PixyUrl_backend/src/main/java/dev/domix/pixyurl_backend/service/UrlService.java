@@ -37,11 +37,11 @@ public class UrlService {
     }
     @Transactional
     public String createUrl(String longUrl,String sub){
-        String[] urlInfo;
+        String[] urlInfo =new String[2];
         try{
             urlInfo = fetch(longUrl);
         } catch (Exception e) {
-            throw new RuntimeException("unable to fetch url");
+            System.out.println("Unavble to fetch jsoup");
         }
         AppUser user =  appUserRepository.findByProviderSubject(sub)
                 .orElseThrow(()-> new RuntimeException("Errorrrr!!!"));
@@ -51,13 +51,19 @@ public class UrlService {
         clickCounter.setTotalClick(0L);
 
         url.setLongUrl(longUrl);
-        url.setUrlIco(urlInfo[1]);
-        url.setUrlTitle(urlInfo[0]);
+        if(urlInfo[1]==""||urlInfo[0]==""){
+            url.setUrlIco("");
+            url.setUrlTitle("");
+        }else{
+            url.setUrlIco(urlInfo[1]);
+            url.setUrlTitle(urlInfo[0]);
+        }
+
         url.setClickCounter(clickCounter);
         clickCounterRepository.save(clickCounter);
 
         urlRepo.save(url);
-        url.setShortUrl(urlEncoder(url.getId()));
+        url.setShortUrl("http://localhost:8080/s/"+urlEncoder(url.getId()));
         clickCounter.setUrl(url);
         user.getUrlSet().add(url);
         url.setAppUser(user);
@@ -78,7 +84,7 @@ public class UrlService {
                     urls.getShortUrl(),
                     urls.getLongUrl(),
                     urls.getUrlIco(),
-                    urls.getUrlTitle());
+                    urls.getUrlTitle(),urls.getClickCounter().getTotalClick(),urls.getClickCounter().getUniqueClick());
             urlResponseDto.add(urlResponseDto1);
         }
 
@@ -86,6 +92,7 @@ public class UrlService {
     }
     @Transactional
     public String visitUrl(String shortUrl,String urlCode,String deviceId){
+        shortUrl= "http://localhost:8080/s/"+shortUrl;
        Url url = urlRepo.findByShortUrl(shortUrl)
                .orElseThrow(()->  new RuntimeException("URL NOT FOUND"));
        ClickCounter clickCounter = url.getClickCounter();
@@ -114,7 +121,7 @@ public class UrlService {
     public String[] fetch(String url) throws Exception {
         Document doc = Jsoup.connect(url)
                 .userAgent("Mozilla/5.0")
-                .timeout(5000)
+                .timeout(10000)
                 .get();
         String title = doc.title();
 

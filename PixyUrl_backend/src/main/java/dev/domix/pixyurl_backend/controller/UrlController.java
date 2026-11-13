@@ -12,6 +12,7 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.ResourceUrlProvider;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -28,7 +29,7 @@ public class UrlController {
     @PostMapping("/shorten")
     public String createUrl(@RequestBody UrlRequestDto urldto,@AuthenticationPrincipal OidcUser principal){
         String shortUrl = urlService.createUrl(urldto.getLongUrl(),principal.getSubject());
-        return "short_url: "+"http://localhost:8080/s/"+shortUrl;
+        return shortUrl;
     }
     @GetMapping("/getAll")
     public ResponseEntity<List<UrlResponseDto>> getAllUrl(@AuthenticationPrincipal OidcUser principal){
@@ -38,10 +39,15 @@ public class UrlController {
     }
 
     @GetMapping("/getClicks/{shortUrl}")
-    public ResponseEntity<ClickCounter> fetchClick(@PathVariable String shortUrl){
-           ClickCounter clickCounter = urlService.getClicks(shortUrl);
-           return  ResponseEntity.ok().body(clickCounter);
+    public ResponseEntity<List<Long>> fetchClick(@PathVariable String shortUrl){
+           ClickCounter clickCounter = urlService.getClicks("http://localhost:8080/s/"+shortUrl);
+           List<Long> list = new ArrayList<>();
+          list.add( clickCounter.getTotalClick());
+           list.add(clickCounter.getUniqueClick());
+           return  ResponseEntity.ok().body(list);
     }
+
+
 
 
 

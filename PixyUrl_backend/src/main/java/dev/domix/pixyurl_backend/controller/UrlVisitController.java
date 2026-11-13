@@ -10,6 +10,7 @@ import org.hibernate.id.uuid.UuidGenerator;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.UUID;
 
 @RestController
@@ -23,10 +24,10 @@ public class UrlVisitController {
     }
 
     @GetMapping("/{shorturl}")
-    public ResponseEntity<String> getUrl(@CookieValue(name = "deviceId", required = false) String deviceId,
+    public void getUrl(@CookieValue(name = "deviceId", required = false) String deviceId,
                                          @CookieValue(name = "visitorId", required = false) String urlCode,
                                          @PathVariable String shorturl, HttpServletRequest request,
-                                         HttpServletResponse response){
+                                         HttpServletResponse response) throws IOException {
         Cookie cookie;
         if(deviceId==null){
             deviceId = UUID.randomUUID().toString();
@@ -40,7 +41,7 @@ public class UrlVisitController {
         System.out.println("short url"+shorturl);
         String longUrl = urlService.visitUrl(shorturl,shorturl,deviceId);
 
+        response.sendRedirect(longUrl);
 
-        return ResponseEntity.ok().body(longUrl);
     }
 }
