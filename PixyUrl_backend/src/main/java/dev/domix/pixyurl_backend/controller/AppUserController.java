@@ -42,7 +42,7 @@ public class AppUserController {
     public String getUserName(@AuthenticationPrincipal OidcUser principal){
         return principal.getClaimAsString("name");
     }
-    @GetMapping("/api/csrf")
+    @GetMapping("/csrf")
     public CsrfToken csrf(CsrfToken token) {
         return token;
     }
