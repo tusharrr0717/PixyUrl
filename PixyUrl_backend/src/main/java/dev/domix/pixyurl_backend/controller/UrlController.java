@@ -40,7 +40,7 @@ public class UrlController {
 
     @GetMapping("/getClicks/{shortUrl}")
     public ResponseEntity<List<Long>> fetchClick(@PathVariable String shortUrl){
-           ClickCounter clickCounter = urlService.getClicks("http://localhost:8080/s/"+shortUrl);
+           ClickCounter clickCounter = urlService.getClicks("https://pixyurl.onrender.com/s/"+shortUrl);
            List<Long> list = new ArrayList<>();
           list.add( clickCounter.getTotalClick());
            list.add(clickCounter.getUniqueClick());

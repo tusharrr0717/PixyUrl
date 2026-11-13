@@ -25,8 +25,8 @@ public class AppUserController {
     @GetMapping("/profile")
     public String profile(){
         return """
-                short url using http://localhost:8080/api/url/shorten\n   
-                get all url using http://localhost:8080/api/url/getAll
+                short url using https://pixyurl.onrender.com/api/url/shorten\n   
+                get all url using https://pixyurl.onrender.com/api/url/getAll
                 """;
     }
 

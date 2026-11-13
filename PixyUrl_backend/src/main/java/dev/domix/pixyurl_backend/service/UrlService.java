@@ -63,7 +63,7 @@ public class UrlService {
         clickCounterRepository.save(clickCounter);
 
         urlRepo.save(url);
-        url.setShortUrl("http://localhost:8080/s/"+urlEncoder(url.getId()));
+        url.setShortUrl("https://pixyurl.onrender.com/s/"+urlEncoder(url.getId()));
         clickCounter.setUrl(url);
         user.getUrlSet().add(url);
         url.setAppUser(user);
@@ -92,7 +92,7 @@ public class UrlService {
     }
     @Transactional
     public String visitUrl(String shortUrl,String urlCode,String deviceId){
-        shortUrl= "http://localhost:8080/s/"+shortUrl;
+        shortUrl= "https://pixyurl.onrender.com/s/"+shortUrl;
        Url url = urlRepo.findByShortUrl(shortUrl)
                .orElseThrow(()->  new RuntimeException("URL NOT FOUND"));
        ClickCounter clickCounter = url.getClickCounter();
