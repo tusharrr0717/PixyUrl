@@ -130,8 +130,8 @@ useEffect(() => {
   
  
   return (
-    <div  className='bg-[#191919] w-screen  flex justify-center items-center overflow-x-hidden flex-col' >
-      <div className='bg-[#191919] border-b border-gray-600 w-[95%]  mb-auto'>
+    <div  className='bg-[#191919] w-screen h-screen flex justify-center items-center overflow-x-hidden flex-col ' >
+      <div className='bg-[#191919] border-b border-gray-600 w-[95%]  mb-auto overflow-y-hidden'>
         <div className='flex items-center justify-between py-2 '>
 
          
@@ -172,7 +172,7 @@ useEffect(() => {
 
       <h1 className=' text-2xl lg:text-6xl mainHeadFont mt-32 text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
       
-      <div className='relative'>
+      <div className='relative overflow-y-hidden'>
         <div className='flex w-72 lg:w-124 h-28  overflow-hidden  '>
         <input value={inputState} onChange={handleText} type="text" placeholder='Enter your link here' className='mt-10 bg-white  h-[40%] w-[90%] px-4 mb-20 outline-0' />
         <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[30%] lg:h-[20%] w-[16%] lg:w-[6%] left-[75%] lg:left-[90%] top-[30%] lg:-top-[15%]'></div>
@@ -189,7 +189,7 @@ useEffect(() => {
         <div className=' bg-white  h-[40%] w-[90%] px-4 py-2  mb-20'>{result}</div>
         <div onClick={handleCopy} className='w-[18%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
       </div>}
-
+       
       <Links urls={urls} fetch={fetchUrls}/>
 
     </div>

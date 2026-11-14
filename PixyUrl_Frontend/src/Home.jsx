@@ -87,7 +87,7 @@ function Home() {
       setShowAlert(true)
       setTimeout(()=>{
         setShowAlert(false);
-      },6000)
+      },5500)
       return
     }
     navigate('/shorten')
