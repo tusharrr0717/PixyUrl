@@ -127,13 +127,7 @@ useEffect(() => {
             
    }
 
-  useGSAP(()=>{
-    ScrollTrigger.create({
-      trigger:'.cards',
-      scrub:2,
-      
-    })
-  })
+  
  
   return (
     <div  className='bg-[#191919] h-screen w-screen flex justify-center items-center overflow-x-hidden flex-col' >

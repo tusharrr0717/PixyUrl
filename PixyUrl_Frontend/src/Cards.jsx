@@ -22,7 +22,16 @@ function Cards(props) {
 
   const [copied,setCopied] = useState(false);
   
+  useGSAP(()=>{
   
+   
+    tweenRef.current = gsap.to(refr.current,{
+        rotate:360,
+        repeat:-1,
+        ease:'none'
+      })
+    
+  })
 
   useEffect(()=>{
    if(isLoading){
