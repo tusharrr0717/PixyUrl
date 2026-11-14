@@ -8,7 +8,8 @@ gsap.registerPlugin(useGSAP)
 function LoadingScreen() {
     const loadstar = useRef()
     useGSAP(()=>{
-           gsap.to(loadstar.current,{
+        
+        gsap.to(loadstar.current,{
         rotate:360,
         duration:1,
         repeat:-1,
@@ -17,7 +18,7 @@ function LoadingScreen() {
       })
     })
   return (
-    <div className='h-screen w-screen fixed bg-[rgba(225,225,225,0.5)] backdrop-blur-md z-50 flex justify-center items-center'>
+    <div className='h-screen w-screen fixed bg-[rgba(0,0,0,0.5)] backdrop-blur-md z-50 flex justify-center items-center'>
         <img ref={loadstar} src={svgpolygon} alt="" className='h-[15%] '/>
       </div>
   )

@@ -1,0 +1,26 @@
+import { useGSAP } from '@gsap/react'
+import React from 'react'
+import gsap from 'gsap'
+
+gsap.registerPlugin(useGSAP)
+function Alert(props) {
+    useGSAP(()=>{
+        gsap.from('.alrt',{
+            y:100,
+            opacity:0,
+            ease:'power1.out'
+        })
+        gsap.to('.alrt',{
+            y:-100,
+            opacity:0,
+            delay:3,
+            ease:'power1.out'
+        })
+    })
+
+  return (
+    <div className='text-white absolute top-30 left-auto right-auto bf- white flex justify-center h-[5%] w-[30%] text-xl z-30 bg-red-600 alrt'>{props.msg}</div>
+  )
+}
+
+export default Alert

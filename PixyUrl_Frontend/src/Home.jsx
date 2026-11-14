@@ -9,6 +9,7 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {ScrollSmoother} from 'gsap/ScrollSmoother'
 import { useNavigate } from 'react-router'
 import LoadingScreen from './LoadingScreen'
+import Alert from './Alert'
  
   gsap.registerPlugin(ScrollTrigger,useGSAP,ScrollSmoother)
 
@@ -17,8 +18,10 @@ function Home() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const[username,setUsername] =useState("");
   const[isLoading,setIsLoading]=useState(false)
+  const[showAlert,setShowAlert]=useState(false)
   const main =useRef(null)
   const navigate=useNavigate()
+  const textbg =useRef()
 
   function handleClick(){
       window.location.href="https://pixyurl.onrender.com/oauth2/authorization/google";
@@ -80,6 +83,13 @@ function Home() {
   }
   
   function navigateToShort(){
+    if(!isLoggedIn){
+      setShowAlert(true)
+      setTimeout(()=>{
+        setShowAlert(false);
+      },6000)
+      return
+    }
     navigate('/shorten')
     
   }
@@ -100,7 +110,7 @@ function Home() {
       
    }
 
-   
+  
 useEffect(() => {
   checkLogin();
 }, []);
@@ -110,7 +120,24 @@ useEffect(() => {
 }, [isLoggedIn]);
 
 
+  const {contextSafe} = useGSAP();
+  const enter = contextSafe((e)=>{
+     gsap.to(".textbg",{
+       y:-130,
+       duration:1,
+       ease:'power2.out'
+     })
+  })
+
+  const leave = contextSafe((e)=>{
+     gsap.to(".textbg",{
+       y:100,
+       duration:1,
+     })
+  })
+
   useGSAP(() => {
+
 
     gsap.from('.box', {
       duration: 1,
@@ -143,7 +170,7 @@ useEffect(() => {
         duration: 10,
         ease: 'power2.inOut',
       })
-
+      
       gsap.from('.svg2',{
         rotation: 360,
         yoyo: true,
@@ -168,12 +195,13 @@ useEffect(() => {
 
   return (
     <div ref={main} className='grid grid-rows-[auto_1fr_auto] min-h-[75vh] bg-[#191919] justify-items-center overflow-x-hidden'>
-
+      
       {isLoading&&<LoadingScreen/>}
+      {showAlert && <Alert msg="Please login before continue"/>}
 
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
         <div className='flex items-center justify-between py-2 '>
-          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>
+          <a href="https://pixy-url-xi.vercel.app/"><div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div></a>
           <div className='hidden md:flex space-x-10 text-xl text-gray-300 navHeadFont'>
             <div className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1'>HOME</div>
             {isLoggedIn && <div onClick={navigateToShort} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white p-1'>SHORTNER</div>}
@@ -200,34 +228,34 @@ useEffect(() => {
           </div>
         )}
       </div>
-
       {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
-      <div className='text-black px-4 mainHeadFont text-xl lg:mt-10 mt-20 overflow-y-hidden absolute top-20 bg-white'>Hello {username}! welcome to the site :) </div>}
+      <div className='text-black px-4 mainHeadFont text-xl lg:mt-10 mt-20 overflow-y-hidden absolute top-20 lg:top-10 bg-white'>Hello {username}! welcome to the site :) </div>}
       <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-68 lg:mt-10 '>
         <div className='@container w-full  '>
         
           <div className='relative aspect-[947/455] scale-105 md:scale-100 overflow-y-hidden'>
 
-            
             <div className='absolute z-0 box left-[1.9%] top-[9.7%] w-[29%] h-[78.7%] bg-linear-to-b from-[#b6e61a] to-[#58dc00]' />
 
-            
             <div className='sbox absolute z-10 left-[28.7%] top-[12.7%] w-[13.5%] h-[30.5%] bg-linear-to-b from-[#dd4cf7] to-[#c4801f]' />
 
-            
             <img src={svgpolygon} alt='' className='svg1 absolute z-10 left-[8%] top-[1%] w-[9%] ' />
 
-           
-            <img src={svgseptagon} alt='' className='svg2 absolute z-10 left-[24.5%] top-[75%] w-[12%]' />
-
-           
+            <img src={svgseptagon} alt='' className='svg2 absolute z-10 left-[24.5%] top-[75%] w-[12%] ' />
+            <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='cursor-pointer absolute z-10 left-[40%] lg:left-[41.5%]  flex-col top-[68%]  w-[28%] lg:w-[16%] overflow-hidden border-2 h-8 lg:h-16 flex text-white text-sm lg:text-[180%] mainHeadFont'>
+                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15 absolute shrink-0 textbg  '></div>
+                    <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-1  md:mx-4 '>Get Started</p>
+                    
+                    
+                 
+                   
+            </div>
             <h1 className='txtanim mainContentFont absolute z-20 left-[4%] top-[17%] text-[9cqw] leading-none overflow-y-hidden'>
               <span className='text-black '>PixyUrl</span>
               <span className='text-white '>-SHORT</span>
             </h1>
-
            
-            <h1 className='overflow-y-hidden txtanim mainContentFont absolute z-20 left-[41.5%] top-[43%] text-[9cqw] leading-none whitespace-nowrap text-gray-300'>
+            <h1 className='overflow-y-hidden txtanim mainContentFont absolute z-20 left-[41.5%] top-[43%] text-[9cqw] leading-none whitespace-nowrap text-white'>
               ANY URL!
             </h1>
 
