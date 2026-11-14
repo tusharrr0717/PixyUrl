@@ -162,9 +162,9 @@ useEffect(() => {
   return (
     <div ref={main} className='grid grid-rows-[auto_1fr_auto] min-h-[75vh] bg-[#191919] justify-items-center overflow-x-hidden'>
 
-      <div className='h-screen w-screen fixed bg-[rgba(225,225,225,0.5)] backdrop-blur-md z-50 flex justify-center items-center'>
+      {isLoading&&<div className='h-screen w-screen fixed bg-[rgba(225,225,225,0.5)] backdrop-blur-md z-50 flex justify-center items-center'>
         <img src={svgpolygon} alt="" className='h-[15%] loadstar'/>
-      </div>
+      </div>}
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
         <div className='flex items-center justify-between py-2 '>
 
