@@ -77,7 +77,7 @@ function Cards(props) {
       <p> Uniqueclick:<b> {clicks[1] }</b></p>
       <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
       <p className=''><b>Short Url: </b> {shortUrl}</p>
-      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 p-2' >{copied?"copied!":"copy"}</button>
+      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 px-2' >{copied?"copied!":"copy"}</button>
       </div>
     </div>
     </>

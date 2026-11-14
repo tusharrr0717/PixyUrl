@@ -130,7 +130,7 @@ useEffect(() => {
   
  
   return (
-    <div  className='bg-[#191919] h-screen w-screen flex justify-center items-center overflow-x-hidden flex-col' >
+    <div  className='bg-[#191919] w-screen flex justify-center items-center overflow-x-hidden flex-col' >
       <div className='bg-[#191919] border-b border-gray-600 w-[95%]  mb-auto'>
         <div className='flex items-center justify-between py-2 '>
 
