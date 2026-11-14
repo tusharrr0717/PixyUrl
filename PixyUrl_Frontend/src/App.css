@@ -2,7 +2,7 @@
 @import 'tailwindcss';
 
 *{
-  overflow-x: hidden;
+ 
 }
 .mainHeadFont{
     font-family: 'Space Mono', monospace;

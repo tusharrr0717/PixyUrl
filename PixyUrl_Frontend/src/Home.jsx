@@ -87,7 +87,7 @@ function Home() {
       setShowAlert(true)
       setTimeout(()=>{
         setShowAlert(false);
-      },5500)
+      },5000)
       return
     }
     navigate('/shorten')
@@ -194,7 +194,7 @@ useEffect(() => {
 
 
   return (
-    <div ref={main} className='grid grid-rows-[auto_1fr_auto] min-h-[75vh] bg-[#191919] justify-items-center overflow-x-hidden'>
+    <div ref={main} className='grid lg:grid-rows-[auto_1fr_auto] min-h-[60vh] bg-[#191919] justify-items-center overflow-x-hidden'>
       
       {isLoading&&<LoadingScreen/>}
       {showAlert && <Alert msg="Please login before continue"/>}
@@ -228,9 +228,9 @@ useEffect(() => {
           </div>
         )}
       </div>
-      {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
-      <div className='text-black px-4 mainHeadFont text-xl lg:mt-10 mt-20 overflow-y-hidden absolute top-20 lg:top-10 bg-white'>Hello {username}! welcome to the site :) </div>}
-      <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-68 lg:mt-10 '>
+      {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-sm lg:text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
+      <div className='text-black px-4 mainHeadFont text-md lg:text-xl mt-10 overflow-y-hidden absolute  top-10 bg-white'>Hello {username}! welcome to the site :) </div>}
+      <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-32 lg:mt-10 '>
         <div className='@container w-full  '>
         
           <div className='relative aspect-[947/455] scale-105 md:scale-100 overflow-y-hidden'>
@@ -242,13 +242,9 @@ useEffect(() => {
             <img src={svgpolygon} alt='' className='svg1 absolute z-10 left-[8%] top-[1%] w-[9%] ' />
 
             <img src={svgseptagon} alt='' className='svg2 absolute z-10 left-[24.5%] top-[75%] w-[12%] ' />
-            <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='cursor-pointer absolute z-10 left-[40%] lg:left-[41.5%]  flex-col top-[68%]  w-[28%] lg:w-[16%] overflow-hidden border-2 h-8 lg:h-16 flex text-white text-sm lg:text-[180%] mainHeadFont'>
-                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15 absolute shrink-0 textbg  '></div>
+            <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='lg:block hidden cursor-pointer absolute z-10 left-[40%] lg:left-[41.5%]  flex-col top-[68%]  w-[28%] lg:w-[16%] overflow-hidden border-2 h-8 lg:h-16 flex text-white text-sm lg:text-[180%] mainHeadFont'>
+                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15  absolute shrink-0 textbg  '></div>
                     <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-1  md:mx-4 '>Get Started</p>
-                    
-                    
-                 
-                   
             </div>
             <h1 className='txtanim mainContentFont absolute z-20 left-[4%] top-[17%] text-[9cqw] leading-none overflow-y-hidden'>
               <span className='text-black '>PixyUrl</span>
@@ -263,11 +259,15 @@ useEffect(() => {
         </div>
       </div>
     
-      <div className='flex flex-col md:flex-row items-center justify-between gap-3 text-white text-base md:text-3xl w-full p-3 md:px-5'>
-        <p className='z-10 navHeadFont text-center md:text-left mb-2 overflow-y-hidden'>
+      <div className='flex flex-col md:flex-row items-center justify-between gap-3 text-white  md:text-3xl w-full p-3 md:px-5'>
+        <p className='z-10 navHeadFont text-center md:text-left mb-8 overflow-y-hidden'>
           {"{ PixyUrl -- A url shortner website for your long urls }"}
         </p>
       </div>
+      <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='lg:hidden block cursor-pointer absolute z-10 left-[27%]   flex-col top-[52%]  w-[52%]  overflow-hidden border-2 h-12  flex text-white text-xl  mainHeadFont'>
+                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15  absolute shrink-0 textbg  '></div>
+                    <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-2  mx-8 '>Get Started</p>
+            </div>
       
     </div>
   )

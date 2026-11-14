@@ -6,7 +6,6 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(useGSAP)
 
 function Cards(props) {
-  let [isClicked,setIsClicked] = useState(false);
   let[isLoading,setIsLoading]= useState(false);
   const tweenRef = useRef(null);
   let refr =useRef()
@@ -76,7 +75,7 @@ function Cards(props) {
       <p> Totalclick:<b> {clicks[0] }</b> </p>
       <p> Uniqueclick:<b> {clicks[1] }</b></p>
       <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
-      <p className=''><b>Short Url: </b> {shortUrl}</p>
+      <p className='break-all text-center'><b>Short Url: </b> {shortUrl}</p>
       <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 px-2' >{copied?"copied!":"copy"}</button>
       </div>
     </div>

@@ -19,11 +19,10 @@ function About() {
                 start:"top bottom",
                 scrub:2
             }
-          
         })
     })
   return (
-    <div className='w-screen bg-[#191919]  items-center'>
+    <div className='w-screen bg-[#191919]  items-center '>
        <div className='relative top-0  md:h-12  w-screen bg-white flex gap-24   marqueeFont italic text-xl overflow-x-hidden '>
          <div className='marquee flex items-center gap-12 lg:gap-24  '>
             <div>PixyUrl</div>
@@ -50,14 +49,14 @@ function About() {
        
        </div>
      <div className='flex flex-col items-center  text-white '>
-         <h1 className='text-white mainContentFont text-2xl md:text-4xl my-12 lg:mt-30'>What is PixyUrl?</h1>
-      <p className='text-white text-xl lg:text-2xl  text-center mx-16'>PixyUrl is a simple URL shortener that turns long, messy links into short, clean ones.</p>
-      <p className='text-white text-xl lg:text-2xl  text-center mx-16 md:block hidden'> Long links are hard to share. They look untidy in messages, break in chats, and are difficult to remember. PixyUrl fixes this in a few seconds.
+         <h1 className='text-white mainContentFont text-2xl md:text-4xl my-8 lg:mt-30'>What is PixyUrl?</h1>
+      <p className='text-white text-xl lg:text-3xl  text-center mx-16'>PixyUrl is a simple URL shortener that turns long, messy links into short, clean ones.</p>
+      <p className='text-white text-xl lg:text-3xl  text-center mx-16 md:block hidden'> Long links are hard to share. They look untidy in messages, break in chats, and are difficult to remember. PixyUrl fixes this in a few seconds.
         Just paste your link, click a button, and get a short link that is ready to share. You can send it to friends, post it on social media, or add it to your notes and documents.
         Signing in is quick and easy with your Google account, so there is no new password to remember. Once you are logged in, you get your own shortener page where you can create your links in one place.
         PixyUrl is made to be fast, simple, and easy to use for everyone, with no confusing steps and no clutter.</p>
  
- <h2 className='mainContentFont text-2xl md:text-4xl text-center mb-6  mt-32 '>Features</h2>
+ <h2 className='mainContentFont text-2xl md:text-4xl text-center mb-6 mt-10 lg:mt-16 '>Features</h2>
 
   <div className='grid gap-6 md:grid-cols-2 w-[90%]'>
 

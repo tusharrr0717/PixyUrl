@@ -13,7 +13,7 @@ function Alert(props) {
         gsap.to('.alrt',{
             y:-100,
             opacity:0,
-            delay:3,
+            delay:2,
             ease:'power1.out'
         })
     })
