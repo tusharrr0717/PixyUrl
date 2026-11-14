@@ -71,13 +71,13 @@ function Cards(props) {
     <>
    <div  className='z-20  h-72 w-60 shrink-0 m-4   bg-white rounded-xl p-4 mainHeadFont shrink-0 '>
       <div className=' flex items-center'>
-        {props.data.urlIco && <img src={props.data.urlIco} alt="" className='h-8 mr-2' /> }
+        {props.data.urlIco && <img src={props.data.urlIco} alt="" className='' /> }
       <p ><b>{urlTitle}</b></p>
       <p> Totalclick:<b> {clicks[0] }</b> </p>
       <p> Uniqueclick:<b> {clicks[1] }</b></p>
-      <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500 m-1 p1 rounded-4xl h-[4%] cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
-      <p className='m-2 h-[50%] break-all'><b>Short Url: </b> {shortUrl}</p>
-      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl px-2 hover:bg-lime-300 m-2' >{copied?"copied!":"copy"}</button>
+      <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
+      <p className=''><b>Short Url: </b> {shortUrl}</p>
+      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2' >{copied?"copied!":"copy"}</button>
       </div>
     </div>
     </>
