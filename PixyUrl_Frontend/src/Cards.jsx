@@ -69,8 +69,8 @@ function Cards(props) {
 
   return (
     <>
-   <div  className='z-20  h-72 w-60 shrink-0 m-4   bg-white rounded-xl p-4 mainHeadFont shrink-0 '>
-      <div className=' flex items-center'>
+   <div  className='z-20  flex shrink-0 m-4  bg-white rounded-xl p-4 mainHeadFont shrink-0 '>
+      <div className=' flex flex-col items-center'>
         {props.data.urlIco && <img src={props.data.urlIco} alt="" className='' /> }
       <p ><b>{urlTitle}</b></p>
       <p> Totalclick:<b> {clicks[0] }</b> </p>
