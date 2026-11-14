@@ -170,7 +170,7 @@ useEffect(() => {
       </div>
       
 
-      <h1 className=' text-2xl lg:text-6xl mainHeadFont text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
+      <h1 className=' text-2xl lg:text-6xl mainHeadFont mt-32 text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
       
       <div className='relative'>
         <div className='flex w-72 lg:w-124 h-28  overflow-hidden  '>
