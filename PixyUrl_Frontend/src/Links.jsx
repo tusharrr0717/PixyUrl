@@ -13,7 +13,7 @@ function Links(props) {
   const target = useRef(0) 
 
   return (
-   <div ref={ref} className='scrollbar-none    m-10 flex h-84  w-[80%] z-20  items-center gap-6 cards  overflow-y-hidden '>
+   <div ref={ref} className='scrollbar-none    m-10 flex h-84  w-[80%] z-20  items-center gap-6 cards  '>
         {props.urls.map((url)=>{
             let urlTitle="Link"
             if(url.urlTitle){
