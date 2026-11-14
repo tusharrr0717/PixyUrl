@@ -22,16 +22,7 @@ function Cards(props) {
 
   const [copied,setCopied] = useState(false);
   
-  useGSAP(()=>{
   
-   
-    tweenRef.current = gsap.to(refr.current,{
-        rotate:360,
-        repeat:-1,
-        ease:'none'
-      })
-    
-  })
 
   useEffect(()=>{
    if(isLoading){
@@ -69,7 +60,7 @@ function Cards(props) {
 
   return (
     <>
-   <div  className='z-20  flex shrink-0 m-4 flex-row bg-[#191919] text-white  p-4 mainHeadFont shrink-0 '>
+   <div  className='z-20  flex shrink-0 m-4 flex-col md:flex-row  bg-[#191919] text-white  p-4 mainHeadFont shrink-0 '>
       <div className=' flex gap-2 items-center'>
         {props.data.urlIco && <img src={props.data.urlIco} alt="" className='h-8' /> }
       <p ><b>{urlTitle}</b></p>
@@ -77,7 +68,7 @@ function Cards(props) {
       <p> Uniqueclick:<b> {clicks[1] }</b></p>
       <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
       <p className=''><b>Short Url: </b> {shortUrl}</p>
-      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2' >{copied?"copied!":"copy"}</button>
+      <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 p-2' >{copied?"copied!":"copy"}</button>
       </div>
     </div>
     </>
