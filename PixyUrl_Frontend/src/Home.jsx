@@ -15,6 +15,7 @@ function Home() {
   const [open, setOpen] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const[username,setUsername] =useState("");
+  const[isLoading,setIsLoading]=useState(false)
   const main =useRef(null)
   const navigate=useNavigate()
 
@@ -37,6 +38,7 @@ function Home() {
     if(!confirm("are you sure? logout?")){
         return
     }
+    setIsLoading(true)
     const token = await getCsrfToken()
   await fetch("https://pixyurl.onrender.com/logout", {
     method: "POST",
@@ -45,7 +47,8 @@ function Home() {
     },
     credentials: "include",  
   })
-  window.location.href = "/"  
+  window.location.href = "/" 
+  setIsLoading(false) 
   }
   
   async function checkLogin(){
@@ -70,6 +73,7 @@ function Home() {
     
   }
   async function fetchUsername() {
+    setIsLoading(true)
        if(!isLoggedIn){
         return
        }
@@ -78,6 +82,7 @@ function Home() {
         credentials:"include"
        })
        setUsername(res.text())
+       setIsLoading(false)
   }
  useEffect(() => {
   checkLogin();
