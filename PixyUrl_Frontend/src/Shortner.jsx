@@ -77,7 +77,7 @@ async function fetchUrls(){
           let data = await res.json()
 
          
-           setIsLoading(false)
+          setIsLoading(false)
           setUrls(data);
           
 }
@@ -90,14 +90,6 @@ useEffect(() => {
   
   }
 
-    function getCookie(name) {
-  return document.cookie
-    .split("; ")
-    .find(row => row.startsWith(name + "="))
-    ?.split("=")[1];
-}
-const token = getCookie("XSRF-TOKEN");
- 
   async function handleSubmit(){
     if(!isValidUrl(inputState)){
       return;
@@ -131,7 +123,7 @@ const token = getCookie("XSRF-TOKEN");
    }
    const navigateToShort=()=>{
 
-              navigate("/shorten")
+     navigate("/shorten")
             
    }
 
