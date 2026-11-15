@@ -64,14 +64,17 @@ function Home() {
         credentials:"include"
       })
        let data = await res.json()
-      
+       console.log(data)
       if(data){
+          console.log(data)
           setIsLoggedIn(true)
       }else{
+        console.log(data)
           setIsLoggedIn(false)
       }
     }
       catch(err){
+         console.log(err)
           setIsLoggedIn(false)
       }
       finally{
