@@ -197,7 +197,7 @@ useEffect(() => {
     <div ref={main} className='grid lg:grid-rows-[auto_1fr_auto] min-h-[60vh] bg-[#191919] justify-items-center overflow-x-hidden'>
       
       {isLoading&&<LoadingScreen/>}
-      {showAlert && <Alert msg="Please login before continue"/>}
+      {showAlert && <Alert msg="Please login before continue" good={false}/>}
 
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
         <div className='flex items-center justify-between py-2 '>

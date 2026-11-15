@@ -37,7 +37,7 @@ function Links(props) {
   },[isLoading])
 
   return (
-   <div data-lenis-prevent ref={ref} className='m-10 h-[60%] w-[80%] z-20 cards bg-[#242323] overflow-y-scroll scrollbar-thumb-white'>
+   <div data-lenis-prevent ref={ref} className='m-10 h-[68%] w-[80%] z-20 cards bg-[#242323] overflow-y-scroll scrollbar-thumb-white'>
      <div className='flex justify-center items-center '>
       <h1 className='mainContentFont text-white text-2xl m-4'>Your Urls</h1>
       <button ref={refr} onClick={props.fetch} className='h-6 refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
@@ -47,7 +47,7 @@ function Links(props) {
             if(url.urlTitle){
                  urlTitle = url.urlTitle.slice(0,15)
             }
-            return <Cards data={url} fetch={props.fetch} key={v4()}/>
+            return <Cards data={url} fetch={props.fetch} key={v4()} delete={props.delete}/>
         })}
     </div>
   )

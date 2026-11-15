@@ -6,6 +6,7 @@ import Loader from './Loader';
 import Links from './Links';
 import { useNavigate } from 'react-router';
 import backbtn from './assets/backbtn.png'
+import Alert from './Alert'
 
 
 
@@ -19,6 +20,7 @@ function Shortner() {
   const [isLoggedIn,setIsLoggedIn]= useState(false);
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
+  const [deleted, setDeleted] = useState(false);
    const [open, setOpen] = useState(false)
 
 
@@ -113,6 +115,29 @@ useEffect(() => {
     setResult(data)
     setIsLoading(false)
   }
+  
+  async function deleteUrl(shortUrl) {
+
+    const token = await getCsrfToken()
+    
+    let res = await fetch(`https://pixyurl.onrender.com/api/url/deleteurl/${shortUrl}`,{
+      method:'DELETE',
+      credentials:'include',
+      headers:{
+        "X-XSRF-TOKEN": token,
+      }
+    })
+
+    let data = res.json()
+    if(data){
+      setDeleted(true)
+      setTimeout(()=>{
+         setDeleted(false)
+      },5500)
+    }
+    
+  }
+
   const isValidUrl = (text) => {
     try {
     const url = new URL(text)
@@ -131,48 +156,20 @@ useEffect(() => {
  
   return (
     <div  className='bg-[#191919] w-screen h-screen flex justify-center items-center overflow-x-hidden flex-col ' >
-      <div className='bg-[#191919] border-b border-gray-600 w-[95%]  mb-auto overflow-y-hidden'>
+      {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
+      <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0  mb-auto overflow-y-hidden'>
+
         <div className='flex items-center justify-between py-2 '>
-
-         
-          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>
-
-          
-          <div className='hidden md:flex space-x-10 text-xl text-gray-300 navHeadFont'>
+          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>     
+          <div className='flex w-[45%] lg:w-[54%] space-x-10 text-xl text-gray-300 navHeadFont'>
             <div onClick={backToHome} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1 flex'> <img  src={backbtn} alt="" className='h-7'/> Back To Home</div>
-            {isLoggedIn && <div onClick={navigateToShort} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white p-1'>SHORTNER</div>}
-
-          </div>
-
-          
-          <div className='flex items-center gap-3'>
-         
-
-            
-            <button
-              onClick={() => setOpen(!open)}
-              className='md:hidden text-white text-3xl w-8'
-              aria-label='Toggle menu'
-            >
-              {open ? '✕' : '☰'}
-            </button>
           </div>
         </div>
-
-        
-        {open && (
-          <div className='md:hidden flex flex-col gap-4 pb-4 pt-2 text-gray-300 text-lg navHeadFont fixed bg-[#191919]'>
-            <div onClick={backToHome} className='flex' ><img src={backbtn} alt="" className='h-7' />Back to Home</div>
-            {isLoggedIn && <div onClick={navigateToShort} className='ml-7' >SHORTNER</div>}
-    
-          </div>
-        )}
       </div>
-      
 
-      <h1 className=' text-2xl lg:text-6xl mainHeadFont mt-32 text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
+      <h1 className=' text-2xl lg:text-6xl mainHeadFont mt-28 shrink-0 text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
       
-      <div className='relative overflow-y-hidden'>
+      <div className='relative overflow-y-hidden shrink-0'>
         <div className='flex w-72 lg:w-124 h-28  overflow-hidden  '>
         <input value={inputState} onChange={handleText} type="text" placeholder='Enter your link here' className='mt-10 bg-white  h-[40%] w-[90%] px-4 mb-20 outline-0' />
         <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[30%] lg:h-[20%] w-[16%] lg:w-[6%] left-[75%] lg:left-[90%] top-[30%] lg:-top-[15%]'></div>
@@ -185,12 +182,12 @@ useEffect(() => {
         isLoading &&<Loader/>
        }
 
-      {isShorted && <div className='flex w-72 lg:w-124 h-28  overflow-hidden mt-5 mainHeadFont'>
-        <div className=' bg-white  h-[40%] w-[90%] px-4 py-2  mb-20'>{result}</div>
-        <div onClick={handleCopy} className='w-[18%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
+      {isShorted && <div className='flex w-72 lg:w-124 h-28  overflow-hidden mt-5 mainHeadFont shrink-0'>
+        <div className=' bg-white  h-[40%] w-[83%] px-4 py-2  mb-20'>{result}</div>
+        <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
       </div>}
        
-      <Links urls={urls} fetch={fetchUrls}/>
+      <Links urls={urls} fetch={fetchUrls} delete={deleteUrl}/>
 
     </div>
   )
