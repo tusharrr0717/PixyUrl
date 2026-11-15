@@ -108,7 +108,15 @@ function Home() {
        }
       
    }
-    
+  
+   const {contextSafe} = useGSAP()
+   const enter =()=>{
+    gsap.to('.textbg',{
+      x:200,
+      duration:1
+    })
+   }
+
    useGSAP(()=>{
     gsap.to('.svg1',{
       rotate:360,
@@ -153,8 +161,8 @@ function Home() {
           <div className='sbox absolute z-10 h-[12%] md:h-[22%] w-[28%] md:w-[13%] top-[26%] md:top-[26%] left-[50%] md:left-[35%]  bg-linear-to-b from-[#dd4cf7] to-[#c4801f]' />
 
         </div>
-         <div className=' text-white  text-md md:text-3xl absolute md:left-[8%] top-[64%] text-center md:top-[92%]'>{"{ PixyUrl - A url shortner website for your long urls }"}</div>
-        <div onClick={navigateToShort}  className='text-white cursor-pointer text-3xl md:text-2xl absolute md:left-[45%] top-[86%] md:top-[62%] border-2 border-white h-14 md:h-12 py-1.5 md:py-1 text-center w-78 md:w-44  '>Get Started</div>
+         <div className=' text-white  text-md md:text-3xl absolute md:left-[8%] top-[70%] text-center md:top-[92%]'>{"{ PixyUrl - A url shortner website for your long urls }"}</div>
+        <div  onClick={navigateToShort}  className='text-white cursor-pointer text-3xl md:text-2xl absolute md:left-[45%] top-[86%] md:top-[62%] border-2 border-white h-14 md:h-12 py-1.5 md:py-1 text-center w-78 md:w-44 overflow-hidden '>Get Started</div>
 
       </div>
     
