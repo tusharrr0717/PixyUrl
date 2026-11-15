@@ -40,7 +40,7 @@ public class UrlController {
 
     @GetMapping("/getClicks/{shortUrl}")
     public ResponseEntity<List<Long>> fetchClick(@PathVariable String shortUrl){
-           ClickCounter clickCounter = urlService.getClicks(shortUrl);
+           ClickCounter clickCounter = urlService.getClicks("https://pixyurl.onrender.com/s/"+shortUrl);
            List<Long> list = new ArrayList<>();
           list.add( clickCounter.getTotalClick());
            list.add(clickCounter.getUniqueClick());
@@ -49,7 +49,7 @@ public class UrlController {
 
     @DeleteMapping("/deleteurl/{shortUrl}")
     public ResponseEntity<Boolean> deleteUrl(@PathVariable String shortUrl){
-        Boolean res = urlService.deleteUrl(shortUrl);
+        Boolean res = urlService.deleteUrl("https://pixyurl.onrender.com/s/"+shortUrl);
         return ResponseEntity.ok().body(res);
     }
 
