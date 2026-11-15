@@ -16,15 +16,12 @@ function App() {
   
   return (
     <>
-    
+     
      <Routes>
         <Route path='/' element={<UnProtected/>}/>
         <Route path='/shorten' element={<Protected Component={Shortner} />}/>
      </Routes>
     </>
-    
- 
-    
     
   )
 }

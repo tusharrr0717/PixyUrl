@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
        <ReactLenis root >
-          <App />
+          <App/>
        </ReactLenis>
     </BrowserRouter>
     

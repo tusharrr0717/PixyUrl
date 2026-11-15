@@ -56,7 +56,12 @@ public class UrlService {
             url.setUrlTitle("Your Custom Link");
         }else{
             url.setUrlIco(urlInfo[1]);
-            url.setUrlTitle(urlInfo[0]);
+            if(urlInfo[0]==""){
+                url.setUrlTitle("Your Custom Link");
+            }else {
+                url.setUrlTitle(urlInfo[0]);
+            }
+
         }
 
         url.setClickCounter(clickCounter);
