@@ -194,11 +194,10 @@ useEffect(() => {
 
 
   return (
-    <div ref={main} className='grid lg:grid-rows-[auto_1fr_auto] min-h-[60vh] bg-[#191919] justify-items-center overflow-x-hidden'>
-      
-      {isLoading&&<LoadingScreen/>}
-      {showAlert && <Alert msg="Please login before continue" good={false}/>}
-
+    <>
+    {isLoading&&<LoadingScreen/>}
+    {showAlert && <Alert msg="Please login before continue" good={false}/>}
+    <div ref={main} className='w-screen lg:grid lg:grid-rows-[auto_1fr_auto] h-screen lg:min-h-[60vh] bg-[#191919] justify-items-center overflow-x-hidden'>
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
         <div className='flex items-center justify-between py-2 '>
           <a href="https://pixy-url-xi.vercel.app/"><div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div></a>
@@ -218,12 +217,12 @@ useEffect(() => {
       </div>
       {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-sm lg:text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
       <div className='text-black px-4 mainHeadFont text-md lg:text-xl mt-10 overflow-y-hidden absolute  top-10 bg-white'>Hello {username}! welcome to the site :) </div>}
-      <div className='w-full flex items-center justify-center px-1 md:p-4 ml-10 mt-32 lg:mt-10 '>
+      <div className='w-full hidden  lg:flex items-center justify-center px-1 md:p-4 ml-10 mt-32 lg:mt-10 '>
         <div className='@container w-full  '>
         
           <div className='relative aspect-[947/455] scale-105 md:scale-100 overflow-y-hidden'>
 
-            <div className='absolute z-0 box left-[1.9%] top-[9.7%] w-[29%] h-[78.7%] bg-linear-to-b from-[#b6e61a] to-[#58dc00]' />
+            <div className='absolute z-0 box left-[1.9%] top-[9.7%] lg:w-[29%]  lg:h-[78.7%] bg-linear-to-b from-[#b6e61a] to-[#58dc00]' />
 
             <div className='sbox absolute z-10 left-[28.7%] top-[12.7%] w-[13.5%] h-[30.5%] bg-linear-to-b from-[#dd4cf7] to-[#c4801f]' />
 
@@ -231,8 +230,8 @@ useEffect(() => {
 
             <img src={svgseptagon} alt='' className='svg2 absolute z-10 left-[24.5%] top-[75%] w-[12%] ' />
             <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='lg:block hidden cursor-pointer absolute z-10 left-[40%] lg:left-[41.5%]  flex-col top-[68%]  w-[28%] lg:w-[16%] overflow-hidden border-2 h-8 lg:h-16 flex text-white text-sm lg:text-[180%] mainHeadFont'>
-                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15  absolute shrink-0 textbg  '></div>
-                    <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-1  md:mx-4 '>Get Started</p>
+                    <div  className='h-[100%] w-[100%] bg-lime-400 top-15  absolute shrink-0 textbg  '></div>
+                    <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-1 mx-4 '>Get Started</p>
             </div>
             <h1 className='txtanim mainContentFont absolute z-20 left-[4%] top-[17%] text-[9cqw] leading-none overflow-y-hidden'>
               <span className='text-black '>PixyUrl</span>
@@ -246,18 +245,24 @@ useEffect(() => {
           </div>
         </div>
       </div>
+       <div className='w-full flex max-w lg:hidden items-center justify-center px-1 md:p-4 m-20 '>
+        <div className=' w-full  '>
+          <h1 className='text-7xl text-white absolute z-20 mainContentFont box top-[35%] left-[12%] '>PixyUrl SHORT ANY URL!</h1>
+            <div className='absolute z-0 box h-[38%] w-[58%] top-[30%] left-[8%] bg-linear-to-b from-[#b6e61a] to-[#58dc00]' />
+            <div className='sbox absolute z-10 h-[12%] w-[28%] top-[32%] left-[57%]  bg-linear-to-b from-[#dd4cf7] to-[#c4801f]' />
+         
+        </div>
+      </div>
     
       <div className='flex flex-col md:flex-row items-center justify-between gap-3 text-white  md:text-3xl w-full p-3 md:px-5'>
         <p className='z-10 navHeadFont text-center md:text-left mb-8 overflow-y-hidden'>
           {"{ PixyUrl -- A url shortner website for your long urls }"}
         </p>
       </div>
-      <div onClick={navigateToShort} onMouseEnter={enter}  onMouseLeave={leave}  className='lg:hidden block cursor-pointer absolute z-10 left-[27%]   flex-col top-[52%]  w-[52%]  overflow-hidden border-2 h-12  flex text-white text-xl  mainHeadFont'>
-                    <div  className=' h-[100%] w-[100%] bg-lime-400 top-15  absolute shrink-0 textbg  '></div>
-                    <p className='shrink-0 h-[100%] w-[100%] absolute top-0 m-2  mx-8 '>Get Started</p>
-            </div>
+    
       
     </div>
+    </>
   )
 }
 

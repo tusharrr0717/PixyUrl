@@ -1,9 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap');
 @import 'tailwindcss';
 
-*{
- 
-}
+
 .mainHeadFont{
     font-family: 'Space Mono', monospace;
     font-weight: 400;
