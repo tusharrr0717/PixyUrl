@@ -47,6 +47,13 @@ public class UrlController {
            return  ResponseEntity.ok().body(list);
     }
 
+    @DeleteMapping("/deleteurl/{shortUrl}")
+    public ResponseEntity<Boolean> deleteUrl(@PathVariable String shortUrl){
+        Boolean res = urlService.deleteUrl(shortUrl);
+        return ResponseEntity.ok().body(res);
+    }
+
+
 
 
 

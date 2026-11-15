@@ -52,8 +52,8 @@ public class UrlService {
 
         url.setLongUrl(longUrl);
         if(urlInfo[1]==""||urlInfo[0]==""){
-            url.setUrlIco("");
-            url.setUrlTitle("");
+            url.setUrlIco("https://img.icons8.com/?size=100&id=63807&format=png&color=000000");
+            url.setUrlTitle("Your Custom Link");
         }else{
             url.setUrlIco(urlInfo[1]);
             url.setUrlTitle(urlInfo[0]);
@@ -110,6 +110,13 @@ public class UrlService {
     public ClickCounter getClicks(String shortUrl){
        Url url = urlRepo.findByShortUrl(shortUrl).orElseThrow(()-> new RuntimeException("Url not found sorry"));
        return url.getClickCounter();
+    }
+
+    @Transactional
+    public Boolean deleteUrl(String shortUrl){
+        Url url = urlRepo.findByShortUrl(shortUrl).orElseThrow(()-> new RuntimeException("Url Not Found(delete)"));
+        urlRepo.delete(url);
+        return true;
     }
     public String urlEncoder(Long id){
         Long code =123456789L;
