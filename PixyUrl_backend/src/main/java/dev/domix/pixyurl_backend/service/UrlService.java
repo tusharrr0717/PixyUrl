@@ -51,7 +51,7 @@ public class UrlService {
         clickCounter.setTotalClick(0L);
 
         url.setLongUrl(longUrl);
-        if(urlInfo[1]==""||urlInfo[0]==""){
+        if(urlInfo[1]==null||urlInfo[0]==null){
             url.setUrlIco("https://img.icons8.com/?size=100&id=63807&format=png&color=000000");
             url.setUrlTitle("Your Custom Link");
         }else{
