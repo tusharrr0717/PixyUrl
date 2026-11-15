@@ -1,15 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState,useContext } from 'react'
 import refreshbtn from './assets/refreshbtn.png'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react';
+import {ShortnerContext} from './ShortnerContext.jsx'
 
 gsap.registerPlugin(useGSAP)
 
 function Cards(props) {
+  let {deleteUrl} = useContext(ShortnerContext)
   let[isLoading,setIsLoading]= useState(false);
   const tweenRef = useRef(null);
   let refr =useRef()
   let [clicks,setClicks] = useState([props.data.totalClicks,props.data.uniqueClicks])
+
 
   const longUrl = props.data.longUrl.slice(0,16)+"..."
   let urlTitle = "Your Custom Link"
@@ -30,7 +33,7 @@ function Cards(props) {
       })
     
   })
-  console.log(props.data)
+
 
   useEffect(()=>{
    if(isLoading){
@@ -41,8 +44,8 @@ function Cards(props) {
   },[isLoading])
 
   function handleDelete(){
-    props.delete(shortUrl.slice(31))
-    props.fetch()
+    
+    deleteUrl(shortUrl.slice(31))
   }
  
   async function handleRefresh(){
@@ -72,13 +75,17 @@ function Cards(props) {
 
   return (
     <>
-   <div  className='z-20  flex shrink-0 m-4   bg-[#191919] text-white  p-4 mainHeadFont shrink-0 '>
+   <div  className='z-20  flex shrink-0 m-4 mt-8   bg-[#191919] text-white  p-4 mainHeadFont shrink-0 '>
       <div className=' flex flex-col lg:flex-row gap-2 items-center'>
       <img src={props.data.urlIco} alt="" className='h-8' />
       <p ><b>{urlTitle}</b></p>
+      <p> |</p>
       <p> Totalclick:<b> {clicks[0] }</b> </p>
+      
       <p> Uniqueclick:<b> {clicks[1] }</b></p>
+      
       <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
+       <p> |</p>
       <p className='break-all text-center'><b>Short Url: </b> {shortUrl}</p>
       <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 px-2' >{copied?"copied!":"copy"}</button>
       <button onClick={handleDelete} className='cursor-pointer  ' ><img src="https://img.icons8.com/?size=100&id=9lB4p3bBjCNX&format=png&color=000000" alt="delete" className='h-7'/></button>

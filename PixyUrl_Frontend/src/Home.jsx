@@ -202,8 +202,8 @@ useEffect(() => {
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] fixed z-20'>
         <div className='flex items-center justify-between py-2 '>
           <a href="https://pixy-url-xi.vercel.app/"><div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div></a>
-          <div className='hidden md:flex space-x-10 text-xl text-gray-300 navHeadFont'>
-            <div className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1'>HOME</div>
+          <div className='flex space-x-10 text-xl text-gray-300 navHeadFont'>
+           
             {isLoggedIn && <div onClick={navigateToShort} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white p-1'>SHORTNER</div>}
           </div>
           <div className='flex items-center gap-3'>
@@ -212,21 +212,9 @@ useEffect(() => {
             </button>:<button onClick={handleClick} className='border-2 border-white delay-75 duration-500 ease-in-out hover:bg-lime-500 cursor-pointer  text-white font-bold  h-10 w-36 md:w-38 navHeadFont text-lg'>
               Login with Google
             </button> }
-            <button
-              onClick={() => setOpen(!open)}
-              className='md:hidden text-white text-3xl w-8'
-              aria-label='Toggle menu'
-            >
-              {open ? '✕' : '☰'}
-            </button>
           </div>
         </div>
-        {open && (
-          <div className='md:hidden flex flex-col gap-4 pb-4 pt-2 text-gray-300 text-lg navHeadFont fixed bg-[#191919]'>
-            <div >HOME</div>
-            {isLoggedIn && <div onClick={navigateToShort} >SHORTNER</div>}
-          </div>
-        )}
+       
       </div>
       {!isLoggedIn? <div className='text-black px-4 mainHeadFont text-sm lg:text-xl lg:mt-0 mt-12 overflow-y-hidden absolute top-20 bg-white'>Please login to perform shortening ;(</div>:
       <div className='text-black px-4 mainHeadFont text-md lg:text-xl mt-10 overflow-y-hidden absolute  top-10 bg-white'>Hello {username}! welcome to the site :) </div>}

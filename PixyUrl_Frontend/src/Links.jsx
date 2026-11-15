@@ -38,16 +38,17 @@ function Links(props) {
 
   return (
    <div data-lenis-prevent ref={ref} className='absolute top-116 m-4 min-h-[20%] max-h-[40%] w-[80%] z-20 cards bg-[#242323] overflow-y-scroll scrollbar-thumb-white'>
-     <div className='flex justify-center items-center '>
-      <h1 className='mainContentFont text-white text-2xl m-4'>Your Urls</h1>
-      <button ref={refr} onClick={props.fetch} className='h-6 refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
+     <div className='flex justify-center items-center'>
+      <div className='fixed lg:ml-[1%] h-5 w-[80%] bg-[#242323] '></div>
+      <h1 ref={refr} onClick={props.fetch}  className='mainContentFont cursor-pointer text-white text-2xl m-4 fixed mt-16 bg-[#242323]'>Your Urls</h1>
+      
      </div>
         {props.urls.map((url)=>{
             let urlTitle="Link"
             if(url.urlTitle){
                  urlTitle = url.urlTitle.slice(0,15)
             }
-            return <Cards data={url} fetch={props.fetch} key={v4()} delete={props.delete}/>
+            return <Cards data={url}  key={v4()} />
         })}
     </div>
   )
