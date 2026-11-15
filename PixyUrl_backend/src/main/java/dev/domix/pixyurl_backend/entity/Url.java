@@ -21,7 +21,7 @@ public class Url {
     private String urlIco;
     private String urlTitle;
 
-    @OneToOne(mappedBy = "url")
+    @OneToOne(mappedBy = "url", cascade = CascadeType.ALL, orphanRemoval = true)
     private ClickCounter clickCounter;
 
     @ManyToOne
