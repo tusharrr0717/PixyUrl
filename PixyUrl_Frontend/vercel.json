@@ -3,7 +3,6 @@
     { "source": "/api/:path*", "destination": "https://pixyurl.onrender.com/api/:path*" },
     { "source": "/s/:path*", "destination": "https://pixyurl.onrender.com/s/:path*" },
     { "source": "/oauth2/:path*", "destination": "https://pixyurl.onrender.com/oauth2/:path*" },
-    { "source": "/login/oauth2/:path*", "destination": "https://pixyurl.onrender.com/login/oauth2/:path*" },
     { "source": "/logout", "destination": "https://pixyurl.onrender.com/logout" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
