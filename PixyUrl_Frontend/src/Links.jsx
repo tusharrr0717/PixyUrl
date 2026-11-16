@@ -10,31 +10,12 @@ import { useGSAP } from '@gsap/react'
 gsap.registerPlugin(ScrollToPlugin,useGSAP)
 
 function Links(props) {
-
    const ref = useRef(null)
-  const target = useRef(0) 
-  const tweenRef = useRef(null);
    let refr =useRef()
-    let[isLoading,setIsLoading]= useState(false);
-
-      useGSAP(()=>{
   
-   
-    tweenRef.current = gsap.to(refr.current,{
-        rotate:360,
-        repeat:-1,
-        ease:'none'
-      })
-    
-  })
 
-  useEffect(()=>{
-   if(isLoading){
-    tweenRef.current.play()
-   }else{
-    tweenRef.current.pause()
-   }
-  },[isLoading])
+
+
 
   return (
    <div data-lenis-prevent ref={ref} className='absolute top-108 m-4 min-h-[28%] max-h-[40%] w-[80%] z-20 cards bg-[#242323] overflow-y-scroll scrollbar-thumb-white'>
