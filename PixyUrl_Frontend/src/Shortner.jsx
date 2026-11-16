@@ -27,7 +27,7 @@ function Shortner() {
   
   async function getCsrfToken() {
      setIsLoading(true)
-   const res = await fetch("https://pixyurl.onrender.com/api/appuser/csrf", {
+   const res = await fetch("/api/appuser/csrf", {
      credentials: "include",
    });
    const data = await res.json();
@@ -51,7 +51,7 @@ const backToHome=()=>{
 
 async function checkLogin(){
     try{
-        let res =  await fetch("https://pixyurl.onrender.com/api/appuser/me",{
+        let res =  await fetch("/api/appuser/me",{
         credentials:"include"
       })
       let data = await res.json()
@@ -75,7 +75,7 @@ async function fetchUrls(){
           checkLogin()
          
           setIsLoading(true)
-          let res = await fetch("https://pixyurl.onrender.com/api/url/getAll",{
+          let res = await fetch("/api/url/getAll",{
             method:"GET",
             credentials:"include"
           })
@@ -101,7 +101,7 @@ useEffect(() => {
     }
     const token = await getCsrfToken()
     setIsLoading(true)
-    let res = await fetch("https://pixyurl.onrender.com/api/url/shorten",{
+    let res = await fetch("/api/url/shorten",{
       method:"POST",
       headers:{
         'Content-Type':'application/json',
