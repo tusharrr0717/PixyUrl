@@ -22,12 +22,12 @@ function Home() {
  
 
   function handleLogin(){
-      window.location.href="/oauth2/authorization/google";
+      window.location.href="https://pixyurl.onrender.com/oauth2/authorization/google";
      
   }
 
   async function getCsrfToken() {
-      const res = await fetch("/api/appuser/csrf", {
+      const res = await fetch("https://pixyurl.onrender.com/api/appuser/csrf", {
                    credentials: "include",
                   });
       const data = await res.json();
@@ -60,7 +60,7 @@ function Home() {
   
   async function checkLogin(){
     try{
-        let res =  await fetch("/api/appuser/me",{
+        let res =  await fetch("https://pixyurl.onrender.com/api/appuser/me",{
         credentials:"include"
       })
        let data = await res.json()
