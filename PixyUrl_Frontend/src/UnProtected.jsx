@@ -6,7 +6,6 @@ function UnProtected() {
   return (
      
       <div  className="overflow-x-hidden">
-      
         <Home/>
         <About/>
         
