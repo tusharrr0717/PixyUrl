@@ -124,7 +124,7 @@ useEffect(() => {
 
     const token = await getCsrfToken()
     
-    let res = await fetch(`https://pixyurl.onrender.com/api/url/deleteurl/${shortUrl}`,{
+    let res = await fetch(`/api/url/deleteurl/${shortUrl}`,{
       method:'DELETE',
       credentials:'include',
       headers:{

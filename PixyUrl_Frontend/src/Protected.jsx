@@ -7,7 +7,7 @@ function Protected(props) {
   useEffect(()=>{
     async function checkLogin() {
        try{
-         let res = await fetch("https://pixyurl.onrender.com/api/appuser/me",{
+         let res = await fetch("/api/appuser/me",{
             method:"GET",
             credentials:"include"
         })

@@ -99,7 +99,7 @@ function Home() {
         return
        }
        try{
-           let res = await fetch("https://pixyurl.onrender.com/api/appuser/getuser",{
+           let res = await fetch("/api/appuser/getuser",{
                      method:"GET",
                      credentials:"include"
                     })
