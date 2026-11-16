@@ -2,7 +2,7 @@
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://pixyurl.onrender.com/api/:path*" },
     { "source": "/s/:path*", "destination": "https://pixyurl.onrender.com/s/:path*" },
-    { "source": "/oauth2/:path*", "destination": "https://pixyurl.onrender.com/oauth2/:path*" },
+    { "source": "/oauth2/authorization/google", "destination": "https://pixyurl.onrender.com/oauth2/authorization/google" },
     { "source": "/logout", "destination": "https://pixyurl.onrender.com/logout" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
