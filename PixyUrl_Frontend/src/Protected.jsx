@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router';
 
@@ -7,14 +8,10 @@ function Protected(props) {
   useEffect(()=>{
     async function checkLogin() {
        try{
-         let res = await fetch("/api/appuser/me",{
-            method:"GET",
-            credentials:"include"
-        })
-        let data = await res.json()
-
-       
-
+         let res = await axios.get("/api/appuser/me",{
+          withCredentials:true
+         })
+        let data = await res.data
         if(!data){
             navigate('/')
         }

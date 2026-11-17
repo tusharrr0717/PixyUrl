@@ -10,6 +10,7 @@ import {ScrollSmoother} from 'gsap/ScrollSmoother'
 import { useNavigate } from 'react-router'
 import LoadingScreen from './LoadingScreen'
 import Alert from './Alert'
+import axios from 'axios'
  
   gsap.registerPlugin(ScrollTrigger,useGSAP,ScrollSmoother)
 
@@ -27,10 +28,10 @@ function Home() {
   }
 
   async function getCsrfToken() {
-      const res = await fetch("/api/appuser/csrf", {
-                   credentials: "include",
-                  });
-      const data = await res.json();
+      const res = await axios.get('/api/appuser/csrf',{
+        withCredentials:true
+      })
+      const data = await res.data;
       return data.token;
   }
 
@@ -44,12 +45,11 @@ function Home() {
 
      const token = await getCsrfToken()
      try{
-      await fetch("/logout", {
-             method: "POST",
-             headers: {
-                   "X-XSRF-TOKEN": token,
-             },
-            credentials: "include",  
+      await axios.post("/logout",{
+        withCredentials:true,
+        headers:{
+          "X-XSRF-TOKEN": token
+        }
       })
       }finally{
         setIsLoading(false) 
@@ -60,10 +60,10 @@ function Home() {
   
   async function checkLogin(){
     try{
-        let res =  await fetch("/api/appuser/me",{
-        credentials:"include"
-      })
-       let data = await res.json()
+        let res =  await axios.get("/api/appuser/me",{
+          withCredentials:true
+        })
+       let data = await res.data;
        console.log(data)
       if(data){
           console.log(data)
@@ -99,11 +99,10 @@ function Home() {
         return
        }
        try{
-           let res = await fetch("/api/appuser/getuser",{
-                     method:"GET",
-                     credentials:"include"
-                    })
-            let name = await res.text()
+           let res = await axios.get("/api/appuser/getuser",{
+            withCredentials:true
+           })
+            let name = await res.data
             setUsername(name)
             console.log(name)
        }finally{
@@ -112,13 +111,7 @@ function Home() {
       
    }
   
-   const {contextSafe} = useGSAP()
-   const enter =()=>{
-    gsap.to('.textbg',{
-      x:200,
-      duration:1
-    })
-   }
+  
 
    useGSAP(()=>{
     gsap.to('.svg1',{
@@ -140,13 +133,10 @@ function Home() {
       fetchUsername();
     }, [isLoggedIn]);
 
-
- 
-
   return (
     <>
    
-      <div className='h-screen w-screen bg-[#191919] flex justify-center  '>
+      <div className="h-screen w-screen bg-[url('./assets/b.png')] bg-cover md:bg-center bg-top-left flex justify-center  ">
         {isLoading&& <LoadingScreen/>}
         {showAlert&& <Alert good={false} msg="Please login to start"/>}
         <div className='w-[100%] flex h-12 md:h-16 ml-2 m-2 border-b-2 border-[#393939] '>
@@ -165,7 +155,7 @@ function Home() {
 
         </div>
          <div className=' text-white  text-md md:text-3xl absolute md:left-[8%] top-[70%] text-center md:top-[92%]'>{"{ PixyUrl - A url shortner website for your long urls }"}</div>
-        <div  onClick={navigateToShort}  className='text-white cursor-pointer text-3xl md:text-2xl absolute md:left-[45%] top-[86%] md:top-[62%] border-2 border-white h-14 md:h-12 py-1.5 md:py-1 text-center w-78 md:w-44 overflow-hidden '>Get Started</div>
+        <div  onClick={navigateToShort}  className='text-white cursor-pointer text-3xl md:text-2xl absolute md:left-[45%] top-[86%] md:top-[62%] border-2 border-white h-14 md:h-12 py-1.5 md:py-1 text-center w-78 md:w-44 mainHeadFont overflow-hidden '>Get Started</div>
 
       </div>
     

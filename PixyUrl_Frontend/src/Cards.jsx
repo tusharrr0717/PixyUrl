@@ -3,6 +3,7 @@ import refreshbtn from './assets/refreshbtn.png'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react';
 import {ShortnerContext} from './ShortnerContext.jsx'
+import axios from 'axios';
 
 gsap.registerPlugin(useGSAP)
 
@@ -51,12 +52,11 @@ function Cards(props) {
   async function handleRefresh(){
            setIsLoading(true)
          
-          let res = await fetch(`/api/url/getClicks/${shortUrl.slice(31)}`,{
-            method:"GET",
-            credentials:"include"
+          let res = await axios.get(`/api/url/getClicks/${shortUrl.slice(31)}`,{
+            withCredentials:true
           })
         
-          let data = await res.json()
+          let data = await res.data
           console.log(data)
           
           setClicks(data)

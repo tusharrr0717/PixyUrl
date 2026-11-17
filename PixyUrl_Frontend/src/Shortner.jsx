@@ -9,6 +9,8 @@ import backbtn from './assets/backbtn.png'
 import Alert from './Alert'
 import LoadingScreen from './LoadingScreen';
 import { ShortnerContext } from './ShortnerContext';
+import bg from './assets/b.png'
+import axios from 'axios';
 
 
 
@@ -19,20 +21,20 @@ function Shortner() {
   const [result,setResult] = useState("")
   const [isShorted,setIsShorted] = useState(false)
   const [urls,setUrls] = useState([]);
-  const [isLoggedIn,setIsLoggedIn]= useState(false);
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
   const [deleted, setDeleted] = useState(false);
-  const [open, setOpen] = useState(false)
+
   
   async function getCsrfToken() {
      setIsLoading(true)
-   const res = await fetch("/api/appuser/csrf", {
-     credentials: "include",
-   });
-   const data = await res.json();
+   const res = await axios.get("/api/appuser/csrf",{
+    withCredentials:true
+   })
+   const data = await res.data;
+   setIsLoading(false)
    return data.token;
-    setIsLoading(false)
+   
   }
 
 async function handleCopy() {
@@ -51,10 +53,10 @@ const backToHome=()=>{
 
 async function checkLogin(){
     try{
-        let res =  await fetch("/api/appuser/me",{
-        credentials:"include"
-      })
-      let data = await res.json()
+        let res =  await axios.get("/api/appuser/me",{
+          withCredentials:true
+        })
+      let data = await res.data
      
       if(data){
           setIsLoggedIn(true)
@@ -71,21 +73,18 @@ async function checkLogin(){
       }
   }
 
-async function fetchUrls(){
+  async function fetchUrls(){
           checkLogin()
          
           setIsLoading(true)
-          let res = await fetch("/api/url/getAll",{
-            method:"GET",
-            credentials:"include"
+          let res = await axios.get("/api/url/getAll",{
+            withCredentials:true
           })
-          let data = await res.json()
-
-         
+          let data = await res.data
           setIsLoading(false)
           setUrls(data);
           
-}
+  }
 useEffect(() => {
   fetchUrls();
 }, []);
@@ -101,17 +100,18 @@ useEffect(() => {
     }
     const token = await getCsrfToken()
     setIsLoading(true)
-    let res = await fetch("/api/url/shorten",{
-      method:"POST",
+    let res = await axios.post("/api/url/shorten",{
+      longUrl:inputState
+    },{
+      withCredentials:true,
       headers:{
         'Content-Type':'application/json',
         "X-XSRF-TOKEN": token,
-      },
-      body:JSON.stringify({longUrl:inputState}),
-      credentials:"include"
+      }
+      
     })
 
-    let data =await res.text()
+    let data =await res.data
     
     setIsShorted(true)
     setInputState("")
@@ -124,15 +124,14 @@ useEffect(() => {
 
     const token = await getCsrfToken()
     
-    let res = await fetch(`/api/url/deleteurl/${shortUrl}`,{
-      method:'DELETE',
-      credentials:'include',
+    let res = await axios.delete(`/api/url/deleteurl/${shortUrl}`,{
+      withCredentials:true,
       headers:{
-        "X-XSRF-TOKEN": token,
+        "X-XSRF-TOKEN":token
       }
     })
 
-    let data = res.json()
+    let data = res.data
     if(data){
       setTimeout(()=>{
         setDeleted(true)
@@ -153,16 +152,10 @@ useEffect(() => {
     return false
     }
    }
-   const navigateToShort=()=>{
-
-     navigate("/shorten")
-            
-   }
-
-  
+ 
  
   return (
-    <div  className='bg-[#191919] w-screen h-screen flex justify-center items-center overflow-x-hidden flex-col ' >
+    <div   className='bg-[#191919] w-screen h-screen flex justify-center items-center overflow-x-hidden flex-col ' >
       {isLoading && <LoadingScreen/>}
       {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
       <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0 absolute top-0  overflow-y-hidden'>
