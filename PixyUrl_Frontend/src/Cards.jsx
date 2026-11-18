@@ -4,17 +4,19 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react';
 import {ShortnerContext} from './ShortnerContext.jsx'
 import axios from 'axios';
+import { useNavigate } from 'react-router';
 
 gsap.registerPlugin(useGSAP)
 
 function Cards(props) {
   let {deleteUrl} = useContext(ShortnerContext)
+  let navigate = useNavigate();
   let[isLoading,setIsLoading]= useState(false);
   const tweenRef = useRef(null);
   let refr =useRef()
   let [clicks,setClicks] = useState([props.data.totalClicks,props.data.uniqueClicks])
 
-
+  
   const longUrl = props.data.longUrl.slice(0,16)+"..."
   let urlTitle = "Your Custom Link"
   
@@ -86,7 +88,7 @@ function Cards(props) {
       
       <button ref={refr} onClick={handleRefresh} className='refresh bg-lime-500  p1 rounded-4xl  cursor-pointer'><img src={refreshbtn} alt="refr" className='h-6'/></button>
        <p> |</p>
-      <p className='break-all text-center'><b>Short Url: </b> {shortUrl}</p>
+      <p className='break-all text-center cursor-pointer' onClick={()=>{navigate(shortUrl)}}><b>Short Url: </b> {shortUrl}</p>
       <button onClick={handleCopy} className='bg-lime-500 rounded-2xl  hover:bg-lime-300 m-2 px-2' >{copied?"copied!":"copy"}</button>
       <button onClick={handleDelete} className='cursor-pointer  ' ><img src="https://img.icons8.com/?size=100&id=9lB4p3bBjCNX&format=png&color=000000" alt="delete" className='h-7'/></button>
       </div>
