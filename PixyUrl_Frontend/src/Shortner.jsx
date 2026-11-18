@@ -57,18 +57,10 @@ async function checkLogin(){
           withCredentials:true
         })
       let data = await res.data
-     
-      if(data){
-          setIsLoggedIn(true)
-      }else{
-
-        setIsLoggedIn(false)
-        navigate("/")
+      if(!data){
+          navigate("/")
       }
-      
       }catch(err){
-        console.log(err)
-        setIsLoggedIn(false)
         navigate("/")
       }
   }
