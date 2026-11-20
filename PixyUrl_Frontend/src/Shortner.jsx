@@ -185,10 +185,11 @@ useEffect(() => {
                 <button onClick={downloadQr} className='text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>}
         </div>
-         <ShortnerContext.Provider value={{deleteUrl}}>
+         
+    </div>
+    <ShortnerContext.Provider value={{deleteUrl}}>
              <Links urls={urls} fetch={fetchUrls} />
          </ShortnerContext.Provider>
-    </div>
     </>
    
   )
