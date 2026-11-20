@@ -178,7 +178,7 @@ useEffect(() => {
         <div className=' bg-white  h-[40%] w-[83%] px-4 py-1  mb-20'>{result}</div>
         <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
       </div>
-       <a href={`/api/qr/${result}`}>Download QR</a>
+       <a href={`/api/qr/${result.slice(31)}`}>Download QR</a>
       </div>
       
       }
