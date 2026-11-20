@@ -10,6 +10,8 @@ import Alert from './Alert'
 import LoadingScreen from './LoadingScreen';
 import { ShortnerContext } from './ShortnerContext';
 import bg from './assets/b.png'
+import Features from './Features'
+
 import axios from 'axios';
 
 
