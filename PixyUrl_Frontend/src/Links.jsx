@@ -13,7 +13,7 @@ function Links(props) {
    let refr =useRef()
 
   return (
-   <div data-lenix-prevent  className='w-[80%] h-[40%] bg-[#292929]'>
+   <div data-lenix-prevent  className='w-[80%] min-h-[40vh] bg-[#292929]'>
      {props.urls.map((url)=>{
             let urlTitle="Link"
             if(url.urlTitle){
