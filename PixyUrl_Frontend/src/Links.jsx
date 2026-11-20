@@ -1,9 +1,8 @@
 import React from 'react'
 import Cards from './Cards'
-import refreshbtn from './assets/refreshbtn.png'
 import gsap from 'gsap'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
-import { useRef ,useEffect,useState} from 'react'
+import { useRef} from 'react'
 import {v4} from 'uuid'
 import { useGSAP } from '@gsap/react'
 
@@ -14,7 +13,7 @@ function Links(props) {
    let refr =useRef()
 
   return (
-   <div data-lenis-prevent ref={ref} className=' m-4 min-h-[28%] max-h-[40%] w-[80%] z-20 cards bg-[#242323] overflow-y-scroll scrollbar-thumb-white'>
+   <div  ref={ref} className=' m-4 min-h-[28%] max-h-[40%] w-[80%] z-20 cards bg-[#242323]  scrollbar-thumb-white'>
      <div className='flex justify-center items-center'>
       
       <h1 ref={refr} onClick={props.fetch}  className='mainContentFont cursor-pointer text-white text-2xl m-4 bg-[#242323]'>Your Urls</h1>
