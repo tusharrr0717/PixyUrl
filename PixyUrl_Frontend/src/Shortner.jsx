@@ -150,10 +150,11 @@ useEffect(() => {
  
  
   return (
-    <div   className='bg-[#191919] w-screen h-screen flex justify-center items-center overflow-x-hidden flex-col ' >
-      {isLoading && <LoadingScreen/>}
-      {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
-      <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0 absolute top-0  overflow-y-hidden'>
+    <div className='w-screen bg-[#191919] overflow-x-hidden flex flex-col justify-center items-center mainHeadFont '>
+          {isLoading && <LoadingScreen/>}
+          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
+
+        <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0 absolute top-0  overflow-y-hidden'>
 
         <div className='flex items-center justify-between py-2 '>
           <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>     
@@ -161,35 +162,33 @@ useEffect(() => {
             <div onClick={backToHome} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1 flex'> <img  src={backbtn} alt="" className='h-7'/> Back To Home</div>
           </div>
         </div>
-      </div>
-
-      <h1 className=' text-2xl absolute top-42 lg:text-6xl mainHeadFont shrink-0 text-white overflow-hidden'>SHORT YOUR LINKS HERE! </h1>
-      
-      <div className='absolute top-46 mt-13 overflow-y-hidden shrink-0'>
-        <div className='flex w-72 lg:w-124 h-28  overflow-hidden  '>
-
-        <input value={inputState} onChange={handleText} type="text" placeholder='Enter your link here' className='mt-10 bg-white  h-[40%] w-[90%] px-4 mb-20 outline-0' />
-        <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[30%] lg:h-[20%] w-[16%] lg:w-[6%] left-[75%] lg:left-[90%] top-[30%] lg:-top-[15%]'></div>
-        <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[14%] lg:h-[30%] w-[10%] lg:w-[10%] left-[84%] -top-[10%]  lg:left-[85%] lg:top-[36%]  '></div>
-        <div onClick={handleSubmit} className='cursor-pointer mt-9 bg-lime-400 h-[50%] w-[24%] lg:w-[12%] z-10 flex justify-center items-center text-white text-xl pb-1 mainHeadFont'>HIT </div>
-        
         </div>
-      </div>
-      
-      {isShorted && 
-         <div className='flex w-72 lg:w-124 h-28  overflow-hidden mainHeadFont shrink-0'>
-        <div className=' bg-white  h-[40%] w-[83%] px-4 py-1  mb-20'>{result}</div>
-        <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
-      </div>
-      }
-      {
-        isShorted && <button onClick={downloadQr} className='bg-lime-500 p-2 shrink-0'>Download QR</button>
-      }
-       
-       <ShortnerContext.Provider value={{deleteUrl}}>
-         <Links urls={urls} fetch={fetchUrls} />
-       </ShortnerContext.Provider>
+        <h1 className=' text-white text-xl md:text-5xl mt-10 my-5'>Shorten Your Url Here</h1>
+        <div className='bg-[#282828] flex  flex-col items-center w-[90%] md:w-[60%]  text-white'>
+            <div className=' w-[100%] flex justify-center my-6'>
+                <input value={inputState} onChange={handleText} type="text" name="" id="" className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Put your url here...' />
+                <button onClick={handleSubmit} className='bg-lime-500 p-2 h-12   '>Shorten</button>
+            </div>
+            <h1 className='text-3xl '>Your Short Url</h1>
+            {isShorted?<div className='w-[100%] flex flex-col items-center pointer-events-none'>
+                <div className='w-[100%] flex justify-center my-4'>
+                  <input type="text" name="" id="" className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
+                  <button onClick={handleCopy}  className='bg-lime-500 p-2 h-12  w-21 '>{copied?"copied!":"copy"}</button>
+                </div>
+                <button onClick={downloadQr} className='text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
+            </div>:<div className='w-[100%] flex flex-col items-center'>
+                <div className='w-[100%] flex justify-center my-4'>
+                  <input type="text" name="" id="" className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
+                  <button onClick={handleCopy}  className='bg-lime-500 p-2 h-12  w-21 '>{copied?"copied!":"copy"}</button>
+                </div>
+                <button onClick={downloadQr} className='text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
+            </div>}
+        </div>
+         <ShortnerContext.Provider value={{deleteUrl}}>
+             <Links urls={urls} fetch={fetchUrls} />
+         </ShortnerContext.Provider>
     </div>
+   
   )
 }
 

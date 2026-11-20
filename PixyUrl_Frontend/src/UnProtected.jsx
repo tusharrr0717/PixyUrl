@@ -1,6 +1,7 @@
 import React from 'react'
 import Home from './Home'
 import About from './About'
+import TempShortner from './TempShortner'
 
 function UnProtected() {
   return (
