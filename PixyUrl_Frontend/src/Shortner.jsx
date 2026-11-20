@@ -160,7 +160,7 @@ useEffect(() => {
         <div className='bg-[#191919] border-b border-gray-600 w-[100%] shrink-0  overflow-y-hidden'>
 
         <div className='flex items-center justify-between py-2 '>
-          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>     
+          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden' onClick={()=>{navigate("/")}}>PixyUrl</div>     
           <div className='flex w-[45%] lg:w-[54%] space-x-10 text-xl text-gray-300 navHeadFont'>
             <div onClick={backToHome} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1 flex'> <img  src={backbtn} alt="" className='h-7'/> Back To Home</div>
           </div>
@@ -188,10 +188,8 @@ useEffect(() => {
                 <button onClick={downloadQr} className='pointer-events-none text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>}
         </div>
-        <Features/>
-        
-         
     </div>
+      <Features/>
     <ShortnerContext.Provider value={{deleteUrl}}>
              <Links urls={urls} fetch={fetchUrls} />
          </ShortnerContext.Provider>
