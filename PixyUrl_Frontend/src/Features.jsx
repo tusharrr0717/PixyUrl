@@ -46,7 +46,7 @@ export default function Features() {
         {features.map((f) => (
           <div
             key={f.title}
-            className="group rounded-2xl  bg-[#282828] p-6
+            className="group   bg-[#282828] p-6
                         transition duration-300
                        hover:-translate-y-1 hover:shadow-xl"
           >
