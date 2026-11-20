@@ -154,13 +154,13 @@ useEffect(() => {
   return (
     <>  {isLoading && <LoadingScreen/>}
          
-    <div className='w-full h-screenw-full h-screen  bg-[#191919] overflow-x-hidden mainHeadFont '>
+    <div className='w-full min-h-screen bg-[#191919] overflow-x-hidden mainHeadFont overflow-x-clip'>
          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
         <div className='bg-[#191919] border-b border-gray-600 w-[100%] shrink-0  overflow-y-hidden'>
 
         <div className='flex items-center justify-between py-2 '>
-          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden' onClick={()=>{navigate("/")}}>PixyUrl</div>     
+          <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden ml-14' onClick={()=>{navigate("/")}}>PixyUrl</div>     
           <div className='flex w-[45%] lg:w-[54%] space-x-10 text-xl text-gray-300 navHeadFont'>
             <div onClick={backToHome} className='cursor-pointer hover:text-white  duration-300 ease-in-out border-0 hover:border-b-3 border-white  p-1 flex'> <img  src={backbtn} alt="" className='h-7'/> Back To Home</div>
           </div>
