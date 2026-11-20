@@ -13,18 +13,15 @@ function Links(props) {
    let refr =useRef()
 
   return (
-   <div data-lenis-prevent ref={ref} className=' m-4 h-[40%] w-[80%] z-20  bg-[#242323] overflow-x-hidden scrollbar-thumb-white'>
-     <div className='flex justify-center items-center'>
-      <h1 ref={refr} onClick={props.fetch}  className='mainContentFont cursor-pointer text-white text-2xl m-4 bg-[#242323]'>Your Urls</h1>
-     </div>
-        {props.urls.map((url)=>{
+   <div data-lenix-prevent  className='w-[80%] h-[40%] bg-[#292929]'>
+     {props.urls.map((url)=>{
             let urlTitle="Link"
             if(url.urlTitle){
                  urlTitle = url.urlTitle.slice(0,15)
             }
             return <Cards data={url}  key={v4()} />
         })}
-    </div>
+   </div>
   )
 }
 

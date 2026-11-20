@@ -18,7 +18,7 @@ function LoadingScreen() {
       })
     })
   return (
-    <div className='h-screen w-screen fixed bg-[rgba(0,0,0,0.5)] backdrop-blur-md z-100 flex justify-center items-center'>
+    <div className='h-screen w-screen fixed top-0 bg-[rgba(0,0,0,0.5)] backdrop-blur-md z-100 flex justify-center items-center'>
         <img ref={loadstar} src={svgpolygon} alt="" className='h-[15%] '/>
       </div>
   )
