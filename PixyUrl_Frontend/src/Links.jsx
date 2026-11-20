@@ -14,7 +14,7 @@ function Links(props) {
 
   return (
    <div data-lenix-prevent  className='w-screen h-screen bg-[#191919] flex flex-col items-center mainHeadFont'>
-    <h1 className='text-4xl text-white m-20'>Your Links</h1>
+    <h1 className='text-4xl text-white m-10'><b>Your Links</b></h1>
      {props.urls.map((url)=>{
             let urlTitle="Link"
             if(url.urlTitle){
