@@ -164,21 +164,25 @@ useEffect(() => {
       
       <div className='absolute top-46 mt-13 overflow-y-hidden shrink-0'>
         <div className='flex w-72 lg:w-124 h-28  overflow-hidden  '>
+
         <input value={inputState} onChange={handleText} type="text" placeholder='Enter your link here' className='mt-10 bg-white  h-[40%] w-[90%] px-4 mb-20 outline-0' />
         <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[30%] lg:h-[20%] w-[16%] lg:w-[6%] left-[75%] lg:left-[90%] top-[30%] lg:-top-[15%]'></div>
         <div onClick={handleSubmit} className='cursor-pointer absolute mt-9  bg-lime-400 h-[14%] lg:h-[30%] w-[10%] lg:w-[10%] left-[84%] -top-[10%]  lg:left-[85%] lg:top-[36%]  '></div>
         <div onClick={handleSubmit} className='cursor-pointer mt-9 bg-lime-400 h-[50%] w-[24%] lg:w-[12%] z-10 flex justify-center items-center text-white text-xl pb-1 mainHeadFont'>HIT </div>
-      </div>
+        
+        </div>
       </div>
       
-       
-
-      {isShorted && <div className='flex w-72 lg:w-124 h-28  overflow-hidden mainHeadFont shrink-0'>
+      {isShorted && <div>
+         <div className='flex w-72 lg:w-124 h-28  overflow-hidden mainHeadFont shrink-0'>
         <div className=' bg-white  h-[40%] w-[83%] px-4 py-1  mb-20'>{result}</div>
         <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
-      </div>}
-       
+      </div>
+       <a href={`/api/qr/${result}`}>Download QR</a>
+      </div>
       
+      }
+       
        <ShortnerContext.Provider value={{deleteUrl}}>
          <Links urls={urls} fetch={fetchUrls} />
        </ShortnerContext.Provider>
