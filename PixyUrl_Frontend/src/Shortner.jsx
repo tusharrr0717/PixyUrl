@@ -154,7 +154,7 @@ useEffect(() => {
   return (
     <>  {isLoading && <LoadingScreen/>}
          
-    <div className='w-screen h-[100vh]  bg-[#191919] overflow-x-hidden mainHeadFont '>
+    <div className='w-full h-screenw-full h-screen  bg-[#191919] overflow-x-hidden mainHeadFont '>
          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
         <div className='bg-[#191919] border-b border-gray-600 w-[100%] shrink-0  overflow-y-hidden'>
@@ -188,8 +188,9 @@ useEffect(() => {
                 <button onClick={downloadQr} className='pointer-events-none text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>}
         </div>
+        <Features/>
     </div>
-      <Features/>
+      
     <ShortnerContext.Provider value={{deleteUrl}}>
              <Links urls={urls} fetch={fetchUrls} />
          </ShortnerContext.Provider>

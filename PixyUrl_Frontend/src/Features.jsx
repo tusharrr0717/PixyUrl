@@ -33,7 +33,7 @@ const features = [
 
 export default function Features() {
   return (
-    <div className=" w-screen">
+    
         <section className="max-w-6xl mx-auto px-4 py-16 overflow-x-hidden text-white">
       <h2 className="text-3xl font-bold text-center mb-2">
         Everything you need
@@ -61,6 +61,6 @@ export default function Features() {
         ))}
       </div>
     </section>
-    </div>
+  
   );
 }
