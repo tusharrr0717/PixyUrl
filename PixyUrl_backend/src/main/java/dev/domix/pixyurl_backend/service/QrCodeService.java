@@ -21,7 +21,6 @@ public class QrCodeService {
 
         BitMatrix matrix = new QRCodeWriter()
                 .encode(text, BarcodeFormat.QR_CODE, size, size, hints);
-
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         MatrixToImageWriter.writeToStream(matrix, "PNG", out);
         return out.toByteArray();

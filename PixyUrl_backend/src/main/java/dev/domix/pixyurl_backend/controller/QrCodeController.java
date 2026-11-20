@@ -10,27 +10,26 @@ public class QrCodeController {
 
     private final QrCodeService qrCodeService;
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+
 
     public QrCodeController(QrCodeService qrCodeService) {
         this.qrCodeService = qrCodeService;
     }
 
     // Download the QR for a short link
-    @GetMapping(value = "/{shortCode}", produces = MediaType.IMAGE_PNG_VALUE)
+    @GetMapping(value = "/{shortUrl}", produces = MediaType.IMAGE_PNG_VALUE)
     public ResponseEntity<byte[]> downloadQr(
-            @PathVariable String shortCode,
+            @PathVariable String shortUrl,
             @RequestParam(defaultValue = "512") int size) throws Exception {
 
-        if (size < 128 || size > 1024) size = 512;   // keep size safe
+        if (size < 128 || size > 1024) size = 512;
 
-        String shortUrl = baseUrl + "/" + shortCode;
+
         byte[] png = qrCodeService.generateQr(shortUrl, size);
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"qr-" + shortCode + ".png\"")
+                        "attachment; filename=\"qr-" + shortUrl.substring(31) + ".png\"")
                 .body(png);
     }
 }
