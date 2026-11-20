@@ -154,10 +154,10 @@ useEffect(() => {
   return (
     <>  {isLoading && <LoadingScreen/>}
          
-    <div className='w-screen h-screen bg-[#191919] overflow-x-hidden mainHeadFont '>
+    <div className='w-screen h-[100vh]  bg-[#191919] overflow-x-hidden mainHeadFont '>
          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
-        <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0  overflow-y-hidden'>
+        <div className='bg-[#191919] border-b border-gray-600 w-[100%] shrink-0  overflow-y-hidden'>
 
         <div className='flex items-center justify-between py-2 '>
           <div className='mainHeadFont text-3xl md:text-5xl text-white overflow-y-hidden'>PixyUrl</div>     
