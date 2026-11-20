@@ -77,7 +77,7 @@ function Cards(props) {
 
   return (
     <>
-   <div  className='z-20  flex shrink-0 mt-8   bg-[#2f2f2f] text-white  p-4 mainHeadFont overflow-x-hidden'>
+   <div  className='z-20  flex shrink-0 m-4 mt-8   bg-[#2f2f2f] text-white  p-4 mainHeadFont overflow-x-hidden'>
       <div className=' flex flex-col lg:flex-row gap-2 items-center'>
       <img src={props.data.urlIco} alt="" className='h-8' />
       <p ><b>{urlTitle}</b></p>
