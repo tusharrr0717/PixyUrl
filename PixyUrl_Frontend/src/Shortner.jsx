@@ -154,7 +154,7 @@ useEffect(() => {
   return (
     <>  {isLoading && <LoadingScreen/>}
          
-    <div data-lenis-prevent className='w-full min-h-screen bg-[#191919] overflow-x-hidden mainHeadFont overflow-x-clip'>
+    <div  className='w-full  bg-[#191919] overflow-x-hidden mainHeadFont overflow-x-clip'>
          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
         <div className='bg-[#191919] border-b border-gray-600 w-[100%] shrink-0  overflow-y-hidden'>
@@ -192,8 +192,8 @@ useEffect(() => {
     </div>
       
     <ShortnerContext.Provider value={{deleteUrl}}>
-             <Links urls={urls} fetch={fetchUrls} />
-         </ShortnerContext.Provider>
+      <Links urls={urls} fetch={fetchUrls} />
+    </ShortnerContext.Provider>
     </>
    
   )
