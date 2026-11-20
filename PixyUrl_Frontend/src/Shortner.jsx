@@ -176,15 +176,14 @@ useEffect(() => {
         </div>
       </div>
       
-      {isShorted && <div>
+      {isShorted && 
          <div className='flex w-72 lg:w-124 h-28  overflow-hidden mainHeadFont shrink-0'>
         <div className=' bg-white  h-[40%] w-[83%] px-4 py-1  mb-20'>{result}</div>
         <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
       </div>
-      <button onClick={downloadQr} className='bg-lime-500 p-2'>Download QR</button>
-       
-      </div>
-      
+      }
+      {
+        isShorted && <button onClick={downloadQr} className='bg-lime-500 p-2 shrink-0'>Download QR</button>
       }
        
        <ShortnerContext.Provider value={{deleteUrl}}>
