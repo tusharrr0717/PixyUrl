@@ -154,7 +154,7 @@ useEffect(() => {
   return (
     <>  {isLoading && <LoadingScreen/>}
          
-    <div className='w-screen  bg-[#191919] overflow-x-hidden mainHeadFont '>
+    <div className='w-screen h-screen bg-[#191919] overflow-x-hidden mainHeadFont '>
          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
         <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0  overflow-y-hidden'>
