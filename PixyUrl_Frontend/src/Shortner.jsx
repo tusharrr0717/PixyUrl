@@ -150,9 +150,10 @@ useEffect(() => {
  
  
   return (
+    <>  {isLoading && <LoadingScreen/>}
+         
     <div className='w-screen bg-[#191919] overflow-x-hidden flex flex-col justify-center items-center mainHeadFont overflow-x-hidden'>
-          {isLoading && <LoadingScreen/>}
-          {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
+         {deleted&& <Alert msg="Url Deleted Successfully" good={true}/>}
 
         <div className='bg-[#191919] border-b border-gray-600 w-[95%] shrink-0  overflow-y-hidden'>
 
@@ -167,7 +168,7 @@ useEffect(() => {
         <div className='bg-[#282828] flex  flex-col items-center w-[90%] md:w-[60%]  text-white'>
             <div className=' w-[100%] flex justify-center my-6'>
                 <input value={inputState} onChange={handleText} type="text" name="" id="" className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Put your url here...' />
-                <button onClick={handleSubmit} className='bg-lime-500 p-2 h-12   '>Shorten</button>
+                <button onClick={handleSubmit} className='bg-lime-500 p-2 h-12  cursor-pointer '>Shorten</button>
             </div>
             <h1 className='text-3xl '>Your Short Url</h1>
             {isShorted?<div className='w-[100%] flex flex-col items-center pointer-events-none'>
@@ -178,8 +179,8 @@ useEffect(() => {
                 <button onClick={downloadQr} className='pointer-events-none text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>:<div className='w-[100%] flex flex-col items-center'>
                 <div className='w-[100%] flex justify-center my-4'>
-                  <input type="text" name="" id="" className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
-                  <button onClick={handleCopy}  className='bg-lime-500 p-2 h-12  w-21 '>{copied?"copied!":"copy"}</button>
+                  <input type="text" name="" id="" value={result} className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
+                  <button onClick={handleCopy}  className='bg-lime-500 p-2 h-12  w-21 cursor-pointer'>{copied?"copied!":"copy"}</button>
                 </div>
                 <button onClick={downloadQr} className='text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>}
@@ -188,6 +189,7 @@ useEffect(() => {
              <Links urls={urls} fetch={fetchUrls} />
          </ShortnerContext.Provider>
     </div>
+    </>
    
   )
 }
