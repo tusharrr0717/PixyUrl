@@ -171,18 +171,19 @@ useEffect(() => {
                 <button onClick={handleSubmit} className='bg-lime-500 p-2 h-12  cursor-pointer '>Shorten</button>
             </div>
             <h1 className='text-3xl '>Your Short Url</h1>
-            {isShorted?<div className='w-[100%] flex flex-col items-center pointer-events-none'>
-                <div className='w-[100%] flex justify-center my-4'>
-                  <input type="text" name="" id="" className='pointer-events-none h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
-                  <button onClick={handleCopy}  className='pointer-events-none bg-lime-500 p-2 h-12  w-21 '>{copied?"copied!":"copy"}</button>
-                </div>
-                <button onClick={downloadQr} className='pointer-events-none text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
-            </div>:<div className='w-[100%] flex flex-col items-center'>
+            {isShorted?<div className='w-[100%] flex flex-col items-center'>
                 <div className='w-[100%] flex justify-center my-4'>
                   <input type="text" name="" id="" value={result} className='h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
                   <button onClick={handleCopy}  className='bg-lime-500 p-2 h-12  w-21 cursor-pointer'>{copied?"copied!":"copy"}</button>
                 </div>
                 <button onClick={downloadQr} className='text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
+            </div>:<div className='w-[100%] flex flex-col items-center pointer-events-none'>
+              <div className='h-[100%] w-[100%] bg-white/40'></div>
+                <div className='w-[100%] flex justify-center my-4'>
+                  <input type="text" name="" id="" className='pointer-events-none h-12 border-2 w-[70%]  border-0 border-white outline-0 p-3 ' placeholder='Shorted Url' />
+                  <button onClick={handleCopy}  className='pointer-events-none bg-lime-500 p-2 h-12  w-21 '>{copied?"copied!":"copy"}</button>
+                </div>
+                <button onClick={downloadQr} className='pointer-events-none text-xl border-2 p-2 my-2 w-44'>Download Qr</button>
             </div>}
         </div>
          
