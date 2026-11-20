@@ -111,6 +111,9 @@ useEffect(() => {
     fetchUrls()
      setIsLoading(false)
   }
+  function downloadQr(){
+    window.location.href=`/api/qr/${result.slice(31)}`
+  }
   
   async function deleteUrl(shortUrl) {
 
@@ -178,7 +181,8 @@ useEffect(() => {
         <div className=' bg-white  h-[40%] w-[83%] px-4 py-1  mb-20'>{result}</div>
         <div onClick={handleCopy} className='w-[17%] flex justify-center items-center h-[40%] text-white  bg-lime-500  cursor-pointer'>{copied?"copied!":"copy"}</div>
       </div>
-       <a href={`/api/qr/${result.slice(31)}`}>Download QR</a>
+      <button onClick={downloadQr} className='bg-lime-500 p-2'>Download QR</button>
+       
       </div>
       
       }
