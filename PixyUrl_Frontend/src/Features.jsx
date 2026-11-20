@@ -51,7 +51,7 @@ export default function Features() {
                        hover:-translate-y-1 hover:shadow-xl"
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center
-                            rounded-xl  text-2xl">
+                              text-2xl">
               <img src={f.icon} alt="" />
             </div>
 
