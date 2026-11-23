@@ -42,9 +42,9 @@ function Shortner() {
 async function handleCopy() {
   
   try {
-    await navigator.clipboard.writeText(result)   // shortUrl = the text you want to copy
+    await navigator.clipboard.writeText(result)   
     setCopied(true)
-    setTimeout(() => {setCopied(false)}, 5000)        // go back to "Copy" after 2 seconds
+    setTimeout(() => {setCopied(false)}, 5000)       
   } catch (error) {
     console.log('Copy failed:', error)
   }
@@ -127,7 +127,6 @@ useEffect(() => {
         "X-XSRF-TOKEN":token
       }
     })
-
     let data = res.data
     if(data){
       setTimeout(()=>{
@@ -138,7 +137,6 @@ useEffect(() => {
       },5500)
     }
     fetchUrls()
-    
   }
 
   const isValidUrl = (text) => {
@@ -148,8 +146,7 @@ useEffect(() => {
     } catch {
     return false
     }
-   }
- 
+  }
  
   return (
     <>  {isLoading && <LoadingScreen/>}
@@ -189,13 +186,11 @@ useEffect(() => {
             </div>}
         </div>
         <Features/>
-    </div>
-      
+    </div>   
     <ShortnerContext.Provider value={{deleteUrl}}>
       <Links urls={urls} fetch={fetchUrls} />
     </ShortnerContext.Provider>
     </>
-   
   )
 }
 
