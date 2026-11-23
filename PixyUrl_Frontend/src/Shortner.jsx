@@ -44,7 +44,7 @@ async function handleCopy() {
   try {
     await navigator.clipboard.writeText(result)   // shortUrl = the text you want to copy
     setCopied(true)
-    setTimeout(() => {setCopied(false) ;setIsShorted(false)}, 5000)        // go back to "Copy" after 2 seconds
+    setTimeout(() => {setCopied(false)}, 5000)        // go back to "Copy" after 2 seconds
   } catch (error) {
     console.log('Copy failed:', error)
   }
