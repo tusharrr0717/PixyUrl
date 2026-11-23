@@ -21,8 +21,8 @@ function Alert(props) {
   return (
     <>
         {props.good?
-        <div className='mainHeadFont text-white fixed top-28 left-1/2 -translate-x-1/2  text-white text-center  text-md lg:text-xl z-30 bg-lime-600 alrt'>{props.msg}</div>
-        :<div className='text-white fixed top-28 left-1/2 -translate-x-1/2  white text-center text-md lg:text-xl z-30 bg-red-600 alrt'>{props.msg}</div>}
+        <div className='mainHeadFont text-white fixed top-28 left-1/2 text-center  text-md lg:text-xl z-30 bg-lime-600 alrt'>{props.msg}</div>
+        :<div className='text-white fixed top-28 left-1/2 white text-center text-md lg:text-xl z-30 bg-red-600 alrt'>{props.msg}</div>}
     </>
   )
 }
