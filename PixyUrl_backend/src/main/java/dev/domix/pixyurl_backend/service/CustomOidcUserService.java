@@ -13,6 +13,7 @@ public class CustomOidcUserService implements OAuth2UserService<OidcUserRequest,
     private final OidcUserService oidcUserService;
 
     public CustomOidcUserService(AppUserService appUserService){
+
         this.appUserService = appUserService;
         oidcUserService = new OidcUserService();
     }

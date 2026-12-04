@@ -11,4 +11,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleRuntimeException(RuntimeException e){
         return ResponseEntity.badRequest().body(e.getMessage());
     }
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleException(Exception e){
+        return ResponseEntity.internalServerError().body("Internal Server Error ;(");
+    }
 }

@@ -27,20 +27,17 @@ public class SecurityConfig {
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN"));
         config.setAllowCredentials(true);
-
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
     }
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, CustomOidcUserService oidcUserService, CustomOidcUserService customOidcUserService){
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, CustomOidcUserService customOidcUserService){
         CsrfTokenRequestAttributeHandler handler = new CsrfTokenRequestAttributeHandler();
         handler.setCsrfRequestAttributeName(null);
 
         CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfRepo.setCookieCustomizer(c -> c.sameSite("None").secure(true));
-
-
 
         httpSecurity.cors(Customizer.withDefaults())
 
@@ -48,7 +45,7 @@ public class SecurityConfig {
                         .csrfTokenRepository(csrfRepo)
                         .csrfTokenRequestHandler(handler)
                 )
-                    .authorizeHttpRequests(auth-> auth.requestMatchers("/api/appuser/oauth2/**","/api/appuser/home","/s/**","/api/appuser/me")
+                .authorizeHttpRequests(auth-> auth.requestMatchers("/api/appuser/oauth2/**","/api/appuser/home","/s/**","/api/appuser/me")
                         .permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex-> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
